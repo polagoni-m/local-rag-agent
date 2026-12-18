@@ -704,7 +704,7 @@
     "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes#7",
     "Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim#10"
    ],
-   "correct": false
+   "correct": true
   },
   {
    "id": "t20",
@@ -1325,7 +1325,7 @@
    "tools_called": [
     "search_docs"
    ],
-   "correct": false
+   "correct": true
   },
   {
    "id": "t20",

@@ -193,6 +193,43 @@ def eval_tools(tasks: list[dict], agent: Agent, progress: Callable[[str], None] 
     return {"result": {"summary": summary, "items": items}, "traces": traces}
 
 
+# --------------------------------------------------------------------------- traces and re-scoring
+
+def compact_trace(trace: dict) -> dict:
+    """Shrink a trace for storage: search_docs results keep passage ids and titles only
+    (the passage text is reproducible from the committed corpus snapshot)."""
+    import json as _json
+
+    for step in trace.get("steps", []):
+        for c in step.get("calls", []):
+            if c.get("name") == "search_docs" and c.get("ok"):
+                try:
+                    res = _json.loads(c["result_text"])["result"]
+                    c["result_text"] = _json.dumps({"ok": True, "result_ids": [(p["id"], p["title"]) for p in res]},
+                                                   ensure_ascii=False)
+                except (KeyError, TypeError, ValueError):
+                    pass
+    return trace
+
+
+def rescore_qa(items: dict[str, list[dict]], questions: list[dict]) -> dict:
+    """Re-apply the answer rubric to stored answers (no model calls) and rebuild the summaries."""
+    by_id = {q["id"]: q for q in questions}
+    modes = {}
+    for mode, rows in items.items():
+        for r in rows:
+            r["correct"] = keyword_correct(r["answer"], by_id[r["id"]]["answer_keywords"])
+        modes[mode] = _qa_summary(rows)
+    return modes
+
+
+def rescore_tools(items: list[dict], tasks: list[dict]) -> int:
+    by_id = {t["id"]: t for t in tasks}
+    for r in items:
+        r["completed"] = keyword_correct(r["answer"], by_id[r["id"]]["answer_keywords"])
+    return sum(r["completed"] for r in items)
+
+
 # --------------------------------------------------------------------------- throughput
 
 def bench_generation(model, n_runs: int = 3, gen_tokens: int = 256) -> dict:

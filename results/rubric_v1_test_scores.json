@@ -1,0 +1,9 @@
+{
+ "note": "test-split scores with the rubric at commit 41b4358, before the token-boundary fix",
+ "qa_n_correct": {
+  "closed_book": 11,
+  "rag": 37,
+  "agent": 34
+ },
+ "tools_n_completed": 21
+}

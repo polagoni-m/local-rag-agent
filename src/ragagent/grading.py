@@ -30,12 +30,15 @@ def normalize(text: str) -> str:
 
 
 def contains_term(text_norm: str, term: str) -> bool:
-    """Token-boundary containment: the term may not be glued to letters or digits on either side."""
+    """Token-boundary containment: a term that starts (ends) with a letter or digit may not be glued
+    to another letter or digit on that side. Terms that end in punctuation, such as ``__node:=``,
+    are prefixes by design and may be followed by anything."""
     t = normalize(term)
     if not t:
         return False
-    pattern = r"(?<![a-z0-9])" + re.escape(t) + r"(?![a-z0-9])"
-    return re.search(pattern, text_norm) is not None
+    before = r"(?<![a-z0-9])" if t[0].isalnum() else ""
+    after = r"(?![a-z0-9])" if t[-1].isalnum() else ""
+    return re.search(before + re.escape(t) + after, text_norm) is not None
 
 
 def is_abstention(answer: str) -> bool:

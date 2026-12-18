@@ -201,14 +201,14 @@ def _gpu_name() -> str:
 
 
 def cmd_eval(cfg, args):
-    from .evaluate import bench_generation, eval_qa, eval_retrieval, eval_tools
+    from .evaluate import bench_generation, compact_trace, eval_qa, eval_retrieval, eval_tools
     from .pipeline import read_jsonl
 
     parts = set(args.parts.split(","))
     split = args.split
     results = _load_results()
     retr, emb_info = _retrievers(cfg)
-    results["meta"] = _meta(cfg, retr, emb_info)
+    results["meta" if split == "test" else "meta_dev"] = _meta(cfg, retr, emb_info)
     qa_qs = read_jsonl(QUESTIONS / f"qa_{split}.jsonl")
     if "retrieval" in parts:
         _log("retrieval eval")
@@ -233,16 +233,43 @@ def cmd_eval(cfg, args):
                       progress=_log)
         results.setdefault("qa", {})[split] = {"modes": out["result"]["modes"]}
         _write_json(RESULTS / f"qa_{split}_items.json", out["result"]["items"])
-        _write_jsonl(RESULTS / "traces" / f"agent_qa_{split}.jsonl", out["traces"])
+        _write_jsonl(RESULTS / "traces" / f"agent_qa_{split}.jsonl", [compact_trace(t) for t in out["traces"]])
     if "tools" in parts:
         agent = _agent(cfg, model, retr)
         tasks = read_jsonl(QUESTIONS / f"tools_{split}.jsonl")
         out = eval_tools(tasks, agent, progress=_log)
         results.setdefault("tools", {})[split] = {"summary": out["result"]["summary"]}
         _write_json(RESULTS / f"tools_{split}_items.json", out["result"]["items"])
-        _write_jsonl(RESULTS / "traces" / f"agent_tools_{split}.jsonl", out["traces"])
+        _write_jsonl(RESULTS / "traces" / f"agent_tools_{split}.jsonl", [compact_trace(t) for t in out["traces"]])
     _write_json(RESULTS / "results.json", results)
     print("wrote results/results.json")
+
+
+def cmd_rescore(cfg, args):
+    """Re-apply the current answer rubric to stored answers; no model is loaded."""
+    from .evaluate import compact_trace, rescore_qa, rescore_tools
+    from .pipeline import read_jsonl
+
+    split = args.split
+    results = _load_results()
+    qa_path, tools_path = RESULTS / f"qa_{split}_items.json", RESULTS / f"tools_{split}_items.json"
+    qa_items = json.loads(qa_path.read_text(encoding="utf-8"))
+    before = {m: s["n_correct"] for m, s in results["qa"][split]["modes"].items()}
+    results["qa"][split]["modes"] = rescore_qa(qa_items, read_jsonl(QUESTIONS / f"qa_{split}.jsonl"))
+    _write_json(qa_path, qa_items)
+    tool_items = json.loads(tools_path.read_text(encoding="utf-8"))
+    summ = results["tools"][split]["summary"]
+    before["tools"] = summ["n_completed"]
+    summ["n_completed"] = rescore_tools(tool_items, read_jsonl(QUESTIONS / f"tools_{split}.jsonl"))
+    summ["task_completion_rate"] = round(summ["n_completed"] / summ["n_tasks"], 4)
+    _write_json(tools_path, tool_items)
+    for name in (f"agent_qa_{split}.jsonl", f"agent_tools_{split}.jsonl"):
+        p = RESULTS / "traces" / name
+        if p.exists():
+            _write_jsonl(p, [compact_trace(json.loads(line)) for line in p.read_text(encoding="utf-8").splitlines() if line])
+    _write_json(RESULTS / "results.json", results)
+    after = {m: s["n_correct"] for m, s in results["qa"][split]["modes"].items()} | {"tools": summ["n_completed"]}
+    print(json.dumps({"before": before, "after": after}))
 
 
 def cmd_tune(cfg, args):
@@ -344,6 +371,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--split", choices=["dev", "test"], default="test")
     e.add_argument("--parts", default="retrieval,bench,qa,tools")
     sub.add_parser("tune", help="dev-split retrieval grid search")
+    rs = sub.add_parser("rescore", help="re-apply the answer rubric to stored answers (no model)")
+    rs.add_argument("--split", choices=["dev", "test"], default="test")
     h = sub.add_parser("hand-sample", help="sample answers for manual grading")
     h.add_argument("--split", default="test")
     h.add_argument("-n", type=int, default=30)
@@ -354,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
     cfg = load_config(args.config)
     fn = {"fetch-corpus": cmd_fetch_corpus, "verify-corpus": cmd_verify_corpus, "build-snapshot": cmd_build_snapshot,
           "build-distros": cmd_build_distros, "index": cmd_index, "search": cmd_search, "ask": cmd_ask,
-          "eval": cmd_eval, "tune": cmd_tune, "hand-sample": cmd_hand_sample, "report": cmd_report,
+          "eval": cmd_eval, "tune": cmd_tune, "rescore": cmd_rescore, "hand-sample": cmd_hand_sample, "report": cmd_report,
           "checksums": cmd_checksums}[args.cmd]
     return fn(cfg, args) or 0
 

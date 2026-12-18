@@ -24,6 +24,9 @@ def test_contains_term_token_boundaries():
     assert not contains_term(normalize("use 101"), "0")
     assert contains_term(normalize("run with --log-level debug"), "--log-level")
     assert not contains_term(normalize("information"), "info")
+    # punctuation-final terms are prefixes (regression: '__node:=' must match '__node:=my_turtle')
+    assert contains_term(normalize("--remap __node:=my_turtle"), "__node:=")
+    assert not contains_term(normalize("1073.74 MB"), "1073.7")  # numeric terms stay whole
 
 
 def test_keyword_groups():

@@ -76,7 +76,7 @@ def test_agent_tool_exception_is_contained(scripted):
     res = Agent(model, reg, max_steps=2).run("q")
     [c] = res.tool_calls
     assert not c["ok"] and "ZeroDivisionError" in c["result_text"]
-    assert "ros2_distro_info" not in model.seen[0][0]["content"]
+    assert '"name": "ros2_distro_info"' not in model.seen[0][0]["content"]  # tool not registered
 
 
 def test_agent_rejects_bad_budget(scripted, registry):
