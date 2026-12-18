@@ -1,0 +1,250 @@
+{
+ "performance": {
+  "embedding": {
+   "n_chunks": 2098,
+   "chunks_per_second": 79.67,
+   "embed_seconds": 26.33
+  },
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141 MiB",
+  "llm_load_seconds": 1.17,
+  "bench": {
+   "decode_tokens_per_s_median": 38.65,
+   "prefill_tokens_per_s_median": 1883.5,
+   "runs": 3,
+   "gen_tokens_requested": 256
+  }
+ },
+ "meta": {
+  "date_utc": "2026-12-18",
+  "code_commit": "41b4358",
+  "llm": {
+   "name": "Qwen2.5-7B-Instruct, GGUF Q4_K_M (official Qwen/Qwen2.5-7B-Instruct-GGUF)",
+   "license": "Apache-2.0",
+   "revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+   "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf (+ part 00002)"
+  },
+  "embedding": {
+   "name": "nomic-embed-text-v1.5, GGUF Q8_0 (nomic-ai/nomic-embed-text-v1.5-GGUF)",
+   "license": "Apache-2.0",
+   "revision": "0188c9bf409793f810680a5a431e7b899c46104c",
+   "file": "nomic-embed-text-v1.5.Q8_0.gguf"
+  },
+  "corpus": {
+   "pages": 164,
+   "chunks": 2098,
+   "license": "ROS 2 docs (Jazzy), CC BY 4.0"
+  },
+  "chunking": {
+   "max_words": 180,
+   "overlap_words": 40,
+   "min_words": 12
+  },
+  "retrieval": {
+   "top_k": 5,
+   "bm25_k1": 1.2,
+   "bm25_b": 0.75,
+   "rrf_k": 60,
+   "fusion_depth": 50,
+   "w_bm25": 1.0,
+   "w_dense": 1.0
+  },
+  "decoding": {
+   "temperature": 0.0,
+   "top_k": 1,
+   "seed": 0,
+   "max_tokens": 384
+  },
+  "agent": {
+   "max_steps": 5,
+   "search_k": 4
+  },
+  "llama_cpp_python": "0.3.38",
+  "python": "3.12.3"
+ },
+ "retrieval": {
+  "test": {
+   "n_questions": 36,
+   "systems": {
+    "bm25": {
+     "strict": {
+      "n": 36,
+      "recall@1": 0.6666666666666666,
+      "recall@3": 0.8333333333333334,
+      "recall@5": 0.8888888888888888,
+      "recall@10": 0.9444444444444444,
+      "mrr@10": 0.7601851851851852
+     },
+     "lenient": {
+      "n": 36,
+      "recall@1": 0.6944444444444444,
+      "recall@3": 0.8333333333333334,
+      "recall@5": 0.8888888888888888,
+      "recall@10": 0.9444444444444444,
+      "mrr@10": 0.7787037037037038
+     },
+     "latency_ms_median": 0.99,
+     "latency_ms_p95": 2.26
+    },
+    "dense": {
+     "strict": {
+      "n": 36,
+      "recall@1": 0.5833333333333334,
+      "recall@3": 0.8055555555555556,
+      "recall@5": 0.8611111111111112,
+      "recall@10": 0.9444444444444444,
+      "mrr@10": 0.7109126984126983
+     },
+     "lenient": {
+      "n": 36,
+      "recall@1": 0.6111111111111112,
+      "recall@3": 0.8333333333333334,
+      "recall@5": 0.8888888888888888,
+      "recall@10": 0.9722222222222222,
+      "mrr@10": 0.7340608465608466
+     },
+     "latency_ms_median": 127.91,
+     "latency_ms_p95": 164.55
+    },
+    "hybrid": {
+     "strict": {
+      "n": 36,
+      "recall@1": 0.6388888888888888,
+      "recall@3": 0.8888888888888888,
+      "recall@5": 0.9166666666666666,
+      "recall@10": 0.9722222222222222,
+      "mrr@10": 0.7600308641975309
+     },
+     "lenient": {
+      "n": 36,
+      "recall@1": 0.6666666666666666,
+      "recall@3": 0.9166666666666666,
+      "recall@5": 0.9444444444444444,
+      "recall@10": 0.9722222222222222,
+      "mrr@10": 0.7800925925925926
+     },
+     "latency_ms_median": 123.59,
+     "latency_ms_p95": 156.82
+    }
+   }
+  }
+ },
+ "qa": {
+  "test": {
+   "modes": {
+    "closed_book": {
+     "n": 40,
+     "accuracy": 0.275,
+     "n_correct": 11,
+     "answerable_accuracy": 0.3056,
+     "n_answerable": 36,
+     "abstention_accuracy": 0.0,
+     "n_unanswerable": 4,
+     "by_type": {
+      "command": {
+       "n": 17,
+       "correct": 7
+      },
+      "factoid": {
+       "n": 17,
+       "correct": 3
+      },
+      "reasoning": {
+       "n": 2,
+       "correct": 1
+      },
+      "unanswerable": {
+       "n": 4,
+       "correct": 0
+      }
+     },
+     "median_seconds": 0.605,
+     "median_completion_tokens": 22.5
+    },
+    "rag": {
+     "n": 40,
+     "accuracy": 0.925,
+     "n_correct": 37,
+     "answerable_accuracy": 0.9167,
+     "n_answerable": 36,
+     "abstention_accuracy": 1.0,
+     "n_unanswerable": 4,
+     "by_type": {
+      "command": {
+       "n": 17,
+       "correct": 15
+      },
+      "factoid": {
+       "n": 17,
+       "correct": 16
+      },
+      "reasoning": {
+       "n": 2,
+       "correct": 2
+      },
+      "unanswerable": {
+       "n": 4,
+       "correct": 4
+      }
+     },
+     "median_seconds": 1.028,
+     "median_completion_tokens": 24.0
+    },
+    "agent": {
+     "n": 40,
+     "accuracy": 0.85,
+     "n_correct": 34,
+     "answerable_accuracy": 0.8889,
+     "n_answerable": 36,
+     "abstention_accuracy": 0.5,
+     "n_unanswerable": 4,
+     "by_type": {
+      "command": {
+       "n": 17,
+       "correct": 15
+      },
+      "factoid": {
+       "n": 17,
+       "correct": 15
+      },
+      "reasoning": {
+       "n": 2,
+       "correct": 2
+      },
+      "unanswerable": {
+       "n": 4,
+       "correct": 2
+      }
+     },
+     "median_seconds": 2.942,
+     "median_completion_tokens": 90.5
+    }
+   }
+  }
+ },
+ "tools": {
+  "test": {
+   "summary": {
+    "n_tasks": 24,
+    "n_tool_calls": 26,
+    "valid_json_rate": 1.0,
+    "schema_valid_rate": 1.0,
+    "executed_ok_rate": 0.9615,
+    "right_tool_first_rate": 0.9167,
+    "used_expected_tool_rate": 0.9167,
+    "right_args_rate": 0.9167,
+    "task_completion_rate": 0.875,
+    "n_completed": 21,
+    "no_tool_call_tasks": 0,
+    "max_steps_hit": 0,
+    "mean_calls_per_task": 1.083,
+    "median_seconds": 1.459,
+    "first_tool_counts": {
+     "convert_units": 6,
+     "calculator": 7,
+     "ros2_distro_info": 8,
+     "search_docs": 3
+    }
+   }
+  }
+ }
+}

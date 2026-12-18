@@ -1,0 +1,828 @@
+{
+ "closed_book": [
+  {
+   "id": "d01",
+   "type": "factoid",
+   "question": "What is the default ROS domain ID used by all ROS 2 nodes?",
+   "answer": "The default ROS domain ID used by all ROS 2 nodes is 0.",
+   "prompt_tokens": 72,
+   "completion_tokens": 16,
+   "seconds": 0.561,
+   "correct": true
+  },
+  {
+   "id": "d02",
+   "type": "command",
+   "question": "Which command starts the rqt_console log viewer?",
+   "answer": "The command to start rqt_console is `rqt_console`.",
+   "prompt_tokens": 67,
+   "completion_tokens": 13,
+   "seconds": 0.372,
+   "correct": false
+  },
+  {
+   "id": "d03",
+   "type": "factoid",
+   "question": "What does a Reentrant callback group allow its callbacks to do?",
+   "answer": "A Reentrant callback group allows its callbacks to be called concurrently and to call back into the ROS 2 node, which is not allowed with a NonReentrant callback group.",
+   "prompt_tokens": 70,
+   "completion_tokens": 35,
+   "seconds": 0.925,
+   "correct": true
+  },
+  {
+   "id": "d04",
+   "type": "factoid",
+   "question": "Which QoS history setting stores only up to N samples, configurable via the queue depth?",
+   "answer": "The QoS history setting that stores only up to N samples, configurable via the queue depth, is `keep_last`.",
+   "prompt_tokens": 75,
+   "completion_tokens": 24,
+   "seconds": 0.644,
+   "correct": true
+  },
+  {
+   "id": "d05",
+   "type": "factoid",
+   "question": "Which middleware (RMW implementation) is the default in ROS 2 Jazzy?",
+   "answer": "The default middleware (RMW implementation) in ROS 2 Jazzy is FastRTPS.",
+   "prompt_tokens": 75,
+   "completion_tokens": 21,
+   "seconds": 0.572,
+   "correct": true
+  },
+  {
+   "id": "d06",
+   "type": "command",
+   "question": "Which colcon build option lets you change installed Python files without rebuilding, by symlinking them?",
+   "answer": "The colcon build option you're looking for is `--symlink-install`.",
+   "prompt_tokens": 77,
+   "completion_tokens": 16,
+   "seconds": 0.456,
+   "correct": true
+  },
+  {
+   "id": "d07",
+   "type": "command",
+   "question": "Which ros2doctor command prints a full report of the ROS 2 setup?",
+   "answer": "The command is `ros2 doctor check`.",
+   "prompt_tokens": 73,
+   "completion_tokens": 9,
+   "seconds": 0.265,
+   "correct": false
+  },
+  {
+   "id": "d08",
+   "type": "command",
+   "question": "Which command saves all of a node's current parameter values so they can be reloaded later?",
+   "answer": "The command to save all of a node's current parameter values is `rclcpp_parameter_handler save_params`.",
+   "prompt_tokens": 76,
+   "completion_tokens": 22,
+   "seconds": 0.603,
+   "correct": false
+  },
+  {
+   "id": "d09",
+   "type": "factoid",
+   "question": "In what units does topic statistics report the received message period?",
+   "answer": "Topic statistics report the received message period in seconds.",
+   "prompt_tokens": 69,
+   "completion_tokens": 10,
+   "seconds": 0.291,
+   "correct": false
+  },
+  {
+   "id": "d10",
+   "type": "factoid",
+   "question": "On Linux, which domain IDs can be used without colliding with the default ephemeral port range?",
+   "answer": "Domain IDs 0 and 1 are reserved for the default domain and the fallback domain, respectively. You can use domain IDs 2 through 255 without colliding with the default ephemeral port range.",
+   "prompt_tokens": 77,
+   "completion_tokens": 43,
+   "seconds": 1.154,
+   "correct": false
+  },
+  {
+   "id": "d11",
+   "type": "factoid",
+   "question": "How long is a non-LTS ROS 2 release supported?",
+   "answer": "A non-LTS ROS 2 release is supported for 18 months.",
+   "prompt_tokens": 70,
+   "completion_tokens": 16,
+   "seconds": 0.453,
+   "correct": true
+  },
+  {
+   "id": "d12",
+   "type": "command",
+   "question": "Which tf2 tool generates a PDF diagram of the current frame tree?",
+   "answer": "The tf2 tool that generates a PDF diagram of the current frame tree is `tf2_plotter`.",
+   "prompt_tokens": 71,
+   "completion_tokens": 21,
+   "seconds": 0.574,
+   "correct": false
+  },
+  {
+   "id": "d13",
+   "type": "factoid",
+   "question": "How many components does a quaternion have in ROS 2 and in what order are they written?",
+   "answer": "A quaternion in ROS 2 has four components, typically written in the order (x, y, z, w).",
+   "prompt_tokens": 76,
+   "completion_tokens": 24,
+   "seconds": 0.672,
+   "correct": true
+  },
+  {
+   "id": "d14",
+   "type": "factoid",
+   "question": "Which environment variable controls the fields printed for each console log message?",
+   "answer": "The environment variable `RCUTILS_LOG_FORMAT` controls the fields printed for each console log message.",
+   "prompt_tokens": 70,
+   "completion_tokens": 20,
+   "seconds": 0.549,
+   "correct": false
+  },
+  {
+   "id": "d15",
+   "type": "factoid",
+   "question": "In which file formats can a ROS 2 launch file be written?",
+   "answer": "ROS 2 launch files can be written in Python or XML format.",
+   "prompt_tokens": 71,
+   "completion_tokens": 14,
+   "seconds": 0.39,
+   "correct": false
+  },
+  {
+   "id": "d16",
+   "type": "command",
+   "question": "Which command lists all active services together with their types?",
+   "answer": "The command is `ros2 service list`.",
+   "prompt_tokens": 68,
+   "completion_tokens": 9,
+   "seconds": 0.263,
+   "correct": false
+  },
+  {
+   "id": "d17",
+   "type": "reasoning",
+   "question": "A publisher offers volatile durability and a subscription requests transient local durability. Will they communicate?",
+   "answer": "No, they will not communicate directly. Volatile durable publishers send messages that are not durable across sessions, while transient local subscriptions receive only locally published messages that are not durable.",
+   "prompt_tokens": 74,
+   "completion_tokens": 35,
+   "seconds": 0.926,
+   "correct": true
+  },
+  {
+   "id": "d18",
+   "type": "factoid",
+   "question": "According to the synchronous vs asynchronous services guide, what can easily happen when calling services synchronously?",
+   "answer": "When calling services synchronously, the caller can easily become blocked until the service call completes.",
+   "prompt_tokens": 76,
+   "completion_tokens": 18,
+   "seconds": 0.495,
+   "correct": false
+  },
+  {
+   "id": "d19",
+   "type": "unanswerable",
+   "question": "What baud rate does the micro-ROS serial transport use by default on an ESP32?",
+   "answer": "The default baud rate for the micro-ROS serial transport on an ESP32 is 115200.",
+   "prompt_tokens": 76,
+   "completion_tokens": 25,
+   "seconds": 0.673,
+   "correct": false
+  },
+  {
+   "id": "d20",
+   "type": "unanswerable",
+   "question": "Which ROS 2 distribution added the rclcpp CudaGraphExecutor?",
+   "answer": "The rclcpp CudaGraphExecutor was added in ROS 2 Humble.",
+   "prompt_tokens": 72,
+   "completion_tokens": 17,
+   "seconds": 0.469,
+   "correct": false
+  }
+ ],
+ "rag": [
+  {
+   "id": "d01",
+   "type": "factoid",
+   "question": "What is the default ROS domain ID used by all ROS 2 nodes?",
+   "answer": "The default ROS domain ID used by all ROS 2 nodes is 0 [doc#1].",
+   "prompt_tokens": 894,
+   "completion_tokens": 20,
+   "seconds": 1.015,
+   "passages": [
+    "Concepts/Intermediate/About-Domain-ID#1",
+    "Concepts/Intermediate/About-Domain-ID#2",
+    "Concepts/Intermediate/About-Domain-ID#6",
+    "Concepts/Intermediate/About-Domain-ID#4"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d02",
+   "type": "command",
+   "question": "Which command starts the rqt_console log viewer?",
+   "answer": "$ ros2 run rqt_console rqt_console [doc#3]",
+   "prompt_tokens": 533,
+   "completion_tokens": 15,
+   "seconds": 0.7,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Using-Rqt-Console/Using-Rqt-Console#4",
+    "Tutorials/Beginner-CLI-Tools/Using-Rqt-Console/Using-Rqt-Console#1",
+    "Tutorials/Beginner-CLI-Tools/Using-Rqt-Console/Using-Rqt-Console#2",
+    "Tutorials/Beginner-CLI-Tools/Using-Rqt-Console/Using-Rqt-Console#8"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d03",
+   "type": "factoid",
+   "question": "What does a Reentrant callback group allow its callbacks to do?",
+   "answer": "A Reentrant callback group allows its callbacks to be executed in parallel, and even different instances of the same callback may also be executed concurrently [doc#3].",
+   "prompt_tokens": 919,
+   "completion_tokens": 32,
+   "seconds": 1.313,
+   "passages": [
+    "How-To-Guides/Using-callback-groups#2",
+    "Concepts/Intermediate/About-Executors#6",
+    "How-To-Guides/Using-callback-groups#5",
+    "How-To-Guides/Using-callback-groups#6"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d04",
+   "type": "factoid",
+   "question": "Which QoS history setting stores only up to N samples, configurable via the queue depth?",
+   "answer": "History setting \"Keep last\" stores only up to N samples, configurable via the queue depth [doc#3].",
+   "prompt_tokens": 1052,
+   "completion_tokens": 23,
+   "seconds": 1.151,
+   "passages": [
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#3",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#5",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#6",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#7"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d05",
+   "type": "factoid",
+   "question": "Which middleware (RMW implementation) is the default in ROS 2 Jazzy?",
+   "answer": "The default RMW implementation in ROS 2 Jazzy is rmw_fastrtps_cpp [doc#3].",
+   "prompt_tokens": 808,
+   "completion_tokens": 24,
+   "seconds": 1.024,
+   "passages": [
+    "Concepts/Intermediate/About-Different-Middleware-Vendors#6",
+    "How-To-Guides/Working-with-multiple-RMW-implementations#1",
+    "Concepts/Advanced/About-Internal-Interfaces#15",
+    "Releases/Release-Jazzy-Jalisco#3"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d06",
+   "type": "command",
+   "question": "Which colcon build option lets you change installed Python files without rebuilding, by symlinking them?",
+   "answer": "The --symlink-install option lets you change installed Python files without rebuilding by symlinking them. [doc#3]",
+   "prompt_tokens": 884,
+   "completion_tokens": 25,
+   "seconds": 1.121,
+   "passages": [
+    "Tutorials/Beginner-Client-Libraries/Colcon-Tutorial#9",
+    "How-To-Guides/ROS-2-IDEs#2",
+    "Tutorials/Beginner-Client-Libraries/Using-Parameters-In-A-Class-Python#14",
+    "Tutorials/Beginner-Client-Libraries/Colcon-Tutorial#18"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d07",
+   "type": "command",
+   "question": "Which ros2doctor command prints a full report of the ROS 2 setup?",
+   "answer": "To get a full report, enter the following command in the terminal:\n$ ros2 doctor --report\n[doc#3]",
+   "prompt_tokens": 895,
+   "completion_tokens": 26,
+   "seconds": 1.126,
+   "passages": [
+    "Tutorials/Beginner-Client-Libraries/Getting-Started-With-Ros2doctor#8",
+    "Tutorials/Beginner-Client-Libraries/Getting-Started-With-Ros2doctor#4",
+    "Tutorials/Beginner-Client-Libraries/Getting-Started-With-Ros2doctor#10",
+    "Tutorials/Beginner-Client-Libraries/Getting-Started-With-Ros2doctor#9"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d08",
+   "type": "command",
+   "question": "Which command saves all of a node's current parameter values so they can be reloaded later?",
+   "answer": "The command to save all of a node's current parameter values is:\n$ ros2 param dump <node_name> [doc#3]",
+   "prompt_tokens": 767,
+   "completion_tokens": 28,
+   "seconds": 1.131,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters#8",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters#10",
+    "Concepts/Basic/About-Parameters#2",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Parameters/Understanding-ROS2-Parameters#11"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d09",
+   "type": "factoid",
+   "question": "In what units does topic statistics report the received message period?",
+   "answer": "Topic statistics report the received message period in milliseconds [doc#3].",
+   "prompt_tokens": 698,
+   "completion_tokens": 14,
+   "seconds": 0.734,
+   "passages": [
+    "Concepts/Intermediate/About-Topic-Statistics#3",
+    "Concepts/Intermediate/About-Topic-Statistics#4",
+    "Concepts/Basic/Interfaces-Topics-Services-Actions#4",
+    "Concepts/Intermediate/About-Topic-Statistics#1"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d10",
+   "type": "factoid",
+   "question": "On Linux, which domain IDs can be used without colliding with the default ephemeral port range?",
+   "answer": "Domain IDs 0-101 and 215-232 can be safely used without colliding with the ephemeral ports on Linux. [doc#4]",
+   "prompt_tokens": 1059,
+   "completion_tokens": 37,
+   "seconds": 1.526,
+   "passages": [
+    "Concepts/Intermediate/About-Domain-ID#4",
+    "Concepts/Intermediate/About-Domain-ID#5",
+    "Concepts/Intermediate/About-Domain-ID#8",
+    "Concepts/Intermediate/About-Domain-ID#7"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d11",
+   "type": "factoid",
+   "question": "How long is a non-LTS ROS 2 release supported?",
+   "answer": "A non-LTS ROS 2 release is supported for 1.5 years, as stated in [doc#3].",
+   "prompt_tokens": 640,
+   "completion_tokens": 25,
+   "seconds": 0.998,
+   "passages": [
+    "The-ROS2-Project/Release-Schedule#4",
+    "The-ROS2-Project/Release-Schedule#2",
+    "The-ROS2-Project/Release-Schedule#3",
+    "The-ROS2-Project/Release-Schedule#5"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d12",
+   "type": "command",
+   "question": "Which tf2 tool generates a PDF diagram of the current frame tree?",
+   "answer": "The tf2 tool `view_frames` generates a PDF diagram of the current frame tree. [doc#6]",
+   "prompt_tokens": 665,
+   "completion_tokens": 23,
+   "seconds": 0.933,
+   "passages": [
+    "Tutorials/Intermediate/Tf2/Introduction-To-Tf2#6",
+    "Tutorials/Intermediate/Tf2/Adding-A-Frame-Cpp#20",
+    "Tutorials/Intermediate/Tf2/Learning-About-Tf2-And-Time-Cpp#2",
+    "Tutorials/Intermediate/Tf2/Adding-A-Frame-Cpp#3"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d13",
+   "type": "factoid",
+   "question": "How many components does a quaternion have in ROS 2 and in what order are they written?",
+   "answer": "A quaternion in ROS 2 has 4 components (x, y, z, w), with w being the last component. [doc#3]",
+   "prompt_tokens": 849,
+   "completion_tokens": 31,
+   "seconds": 1.252,
+   "passages": [
+    "Tutorials/Intermediate/Tf2/Quaternion-Fundamentals#4",
+    "Tutorials/Intermediate/Tf2/Quaternion-Fundamentals#8",
+    "Tutorials/Intermediate/Tf2/Quaternion-Fundamentals#9",
+    "Tutorials/Intermediate/Tf2/Quaternion-Fundamentals#0"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d14",
+   "type": "factoid",
+   "question": "Which environment variable controls the fields printed for each console log message?",
+   "answer": "The environment variable that controls the fields printed for each console log message is `RCUTILS_CONSOLE_OUTPUT_FORMAT` [doc#9].",
+   "prompt_tokens": 993,
+   "completion_tokens": 27,
+   "seconds": 1.209,
+   "passages": [
+    "Concepts/Intermediate/About-Logging#8",
+    "Concepts/Intermediate/About-Logging#9",
+    "Concepts/Intermediate/About-Logging#7",
+    "Tutorials/Intermediate/Launch/Using-ROS2-Launch-For-Large-Projects#22"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d15",
+   "type": "factoid",
+   "question": "In which file formats can a ROS 2 launch file be written?",
+   "answer": "A ROS 2 launch file can be written in XML, YAML, or Python. [doc#1] [doc#3]",
+   "prompt_tokens": 696,
+   "completion_tokens": 27,
+   "seconds": 1.05,
+   "passages": [
+    "How-To-Guides/Launch-file-different-formats#1",
+    "Concepts/Basic/About-Launch#2",
+    "How-To-Guides/Launch-file-different-formats#11",
+    "Tutorials/Intermediate/Launch/Creating-Launch-Files#3"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d16",
+   "type": "command",
+   "question": "Which command lists all active services together with their types?",
+   "answer": "The command is:\n$ ros2 service list -t [doc#3]",
+   "prompt_tokens": 854,
+   "completion_tokens": 16,
+   "seconds": 0.868,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services#7",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services#6",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services#5",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services#9"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d17",
+   "type": "reasoning",
+   "question": "A publisher offers volatile durability and a subscription requests transient local durability. Will they communicate?",
+   "answer": "No, they will not communicate [doc#9]. According to the compatibility table for durability QoS policies, Volatile and Transient local durabilities are not compatible.",
+   "prompt_tokens": 995,
+   "completion_tokens": 34,
+   "seconds": 1.397,
+   "passages": [
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#9",
+    "How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback#4",
+    "Releases/Release-Humble-Hawksbill#55",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#13"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d18",
+   "type": "factoid",
+   "question": "According to the synchronous vs asynchronous services guide, what can easily happen when calling services synchronously?",
+   "answer": "When calling services synchronously, it can easily cause deadlock [doc#5].",
+   "prompt_tokens": 940,
+   "completion_tokens": 16,
+   "seconds": 0.913,
+   "passages": [
+    "How-To-Guides/Sync-Vs-Async#2",
+    "How-To-Guides/Sync-Vs-Async#5",
+    "How-To-Guides/Sync-Vs-Async#6",
+    "How-To-Guides/Sync-Vs-Async#7"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d19",
+   "type": "unanswerable",
+   "question": "What baud rate does the micro-ROS serial transport use by default on an ESP32?",
+   "answer": "The documentation does not cover it.",
+   "prompt_tokens": 990,
+   "completion_tokens": 7,
+   "seconds": 0.709,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics#18",
+    "How-To-Guides/Migrating-from-ROS1/Migrating-CPP-Packages#20",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics#13",
+    "How-To-Guides/Migrating-from-ROS1/Migrating-Python-Package-Example#17"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d20",
+   "type": "unanswerable",
+   "question": "Which ROS 2 distribution added the rclcpp CudaGraphExecutor?",
+   "answer": "The documentation does not cover it.",
+   "prompt_tokens": 731,
+   "completion_tokens": 7,
+   "seconds": 0.571,
+   "passages": [
+    "Releases#5",
+    "Releases/Release-Jazzy-Jalisco#15",
+    "Releases/Release-Process#8",
+    "How-To-Guides/Core-maintainer-guide#10"
+   ],
+   "correct": true
+  }
+ ],
+ "agent": [
+  {
+   "id": "d01",
+   "type": "factoid",
+   "question": "What is the default ROS domain ID used by all ROS 2 nodes?",
+   "answer": "The default ROS domain ID used by all ROS 2 nodes is 0. This allows nodes to freely discover and send messages to each other on the same domain. However, to avoid interference between different groups of computers running ROS 2 on the same network, a different domain ID should be set for each group. [Concepts/Intermediate/About-Domain-ID#1]",
+   "prompt_tokens": 2513,
+   "completion_tokens": 104,
+   "seconds": 3.629,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d02",
+   "type": "command",
+   "question": "Which command starts the rqt_console log viewer?",
+   "answer": "The command to start the rqt_console log viewer is:\n\n```sh\n$ ros2 run rqt_console rqt_console\n``` \n\n[doc#2]",
+   "prompt_tokens": 2468,
+   "completion_tokens": 60,
+   "seconds": 1.964,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d03",
+   "type": "factoid",
+   "question": "What does a Reentrant callback group allow its callbacks to do?",
+   "answer": "A Reentrant callback group allows its callbacks to be executed in parallel with callbacks from other groups, and even with multiple instances of the same callback. This means that different instances of the same callback can also be executed concurrently. However, callbacks belonging to different callback groups can always be executed in parallel. [doc#2]",
+   "prompt_tokens": 2909,
+   "completion_tokens": 92,
+   "seconds": 3.088,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d04",
+   "type": "factoid",
+   "question": "Which QoS history setting stores only up to N samples, configurable via the queue depth?",
+   "answer": "The QoS history setting that stores only up to N samples, configurable via the queue depth, is called \"Keep last\". [Concepts/Intermediate/About-Quality-of-Service-Settings#3]",
+   "prompt_tokens": 2888,
+   "completion_tokens": 76,
+   "seconds": 2.618,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d05",
+   "type": "factoid",
+   "question": "Which middleware (RMW implementation) is the default in ROS 2 Jazzy?",
+   "answer": "The default RMW implementation in ROS 2 Jazzy is `rmw_fastrtps_cpp`, provided by eProsima Fast-DDS. [doc#3]",
+   "prompt_tokens": 2725,
+   "completion_tokens": 66,
+   "seconds": 2.298,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d06",
+   "type": "command",
+   "question": "Which colcon build option lets you change installed Python files without rebuilding, by symlinking them?",
+   "answer": "The colcon build option that lets you change installed Python files without rebuilding, by symlinking them, is `--symlink-install`.",
+   "prompt_tokens": 2889,
+   "completion_tokens": 59,
+   "seconds": 2.207,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d07",
+   "type": "command",
+   "question": "Which ros2doctor command prints a full report of the ROS 2 setup?",
+   "answer": "The `ros2doctor` command that prints a full report of the ROS 2 setup is run with the `--report` argument. You can generate the report by executing:\n\n```bash\n$ ros2 doctor --report\n```\n\nThis command will return a detailed report categorized into five groups: NETWORK CONFIGURATION, PLATFORM INFORMATION, RMW MIDDLEWARE, ROS 2 INFORMATION, and TOPIC LIST. [doc#8]",
+   "prompt_tokens": 2659,
+   "completion_tokens": 117,
+   "seconds": 3.554,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d08",
+   "type": "command",
+   "question": "Which command saves all of a node's current parameter values so they can be reloaded later?",
+   "answer": "The command to save all of a node's current parameter values is `ros2 param dump <node_name> > <filename>`. This saves the parameter settings to a file that can be reloaded in a future session. For example, to save the parameters of the `/turtlesim` node into a file named `turtlesim.yaml`, you would use the command:\n\n```bash\n$ ros2 param dump /turtlesim > turtlesim.yaml\n```",
+   "prompt_tokens": 2524,
+   "completion_tokens": 120,
+   "seconds": 3.552,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d09",
+   "type": "factoid",
+   "question": "In what units does topic statistics report the received message period?",
+   "answer": "According to the documentation, the received message period is reported in units of milliseconds. [Concepts/Intermediate/About-Topic-Statistics#3]",
+   "prompt_tokens": 2643,
+   "completion_tokens": 60,
+   "seconds": 2.053,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d10",
+   "type": "factoid",
+   "question": "On Linux, which domain IDs can be used without colliding with the default ephemeral port range?",
+   "answer": "The highest domain ID that can possibly be assigned is 232, while the lowest that can be assigned is 0. Therefore, domain IDs from 233 to 65535 can be used without colliding with the default ephemeral port range. [doc#3]",
+   "prompt_tokens": 2676,
+   "completion_tokens": 88,
+   "seconds": 2.807,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": false
+  },
+  {
+   "id": "d11",
+   "type": "factoid",
+   "question": "How long is a non-LTS ROS 2 release supported?",
+   "answer": "A non-LTS ROS 2 release is supported for 5 years. For example, the Jazzy Jalisco distribution, which was released in May 2024, will be supported until May 2029. [doc#1]",
+   "prompt_tokens": 2743,
+   "completion_tokens": 84,
+   "seconds": 2.671,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "ros2_distro_info"
+   ],
+   "correct": false
+  },
+  {
+   "id": "d12",
+   "type": "command",
+   "question": "Which tf2 tool generates a PDF diagram of the current frame tree?",
+   "answer": "The `view_frames` tool generates a PDF diagram of the current frame tree. You can use the command `$ ros2 run tf2_tools view_frames` to generate the diagram. Note that this utility only works on Linux.",
+   "prompt_tokens": 2604,
+   "completion_tokens": 75,
+   "seconds": 2.433,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d13",
+   "type": "factoid",
+   "question": "How many components does a quaternion have in ROS 2 and in what order are they written?",
+   "answer": "A quaternion in ROS 2 has 4 components (x, y, z, w), with w being the last component.",
+   "prompt_tokens": 2953,
+   "completion_tokens": 53,
+   "seconds": 2.009,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d14",
+   "type": "factoid",
+   "question": "Which environment variable controls the fields printed for each console log message?",
+   "answer": "The environment variable that controls the fields printed for each console log message is `RCUTILS_CONSOLE_OUTPUT_FORMAT`. The available fields include `severity`, `name`, `message`, `function_name`, `file_name`, `time`, `time_as_nanoseconds`, and `date_time_with_ms`. [doc#8]",
+   "prompt_tokens": 2960,
+   "completion_tokens": 94,
+   "seconds": 3.106,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d15",
+   "type": "factoid",
+   "question": "In which file formats can a ROS 2 launch file be written?",
+   "answer": "ROS 2 launch files can be written in XML, YAML, or Python formats. [doc#Tutorials/Intermediate/Launch/Using-ROS2-Launch-For-Large-Projects#5]",
+   "prompt_tokens": 2384,
+   "completion_tokens": 71,
+   "seconds": 2.218,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d16",
+   "type": "command",
+   "question": "Which command lists all active services together with their types?",
+   "answer": "The command to list all active services together with their types is:\n\n```bash\nros2 service list -t\n```\n\nThis command appends the `--show-types` option to the `ros2 service list` command, displaying the types of all active services. [doc#Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services#7]",
+   "prompt_tokens": 2856,
+   "completion_tokens": 112,
+   "seconds": 3.567,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d17",
+   "type": "reasoning",
+   "question": "A publisher offers volatile durability and a subscription requests transient local durability. Will they communicate?",
+   "answer": "Based on the documentation, a publisher with transient local durability and a subscription with volatile durability will not communicate, as they have incompatible durability policies. Therefore, they will not exchange messages. [doc#11]",
+   "prompt_tokens": 2910,
+   "completion_tokens": 68,
+   "seconds": 2.4,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d18",
+   "type": "factoid",
+   "question": "According to the synchronous vs asynchronous services guide, what can easily happen when calling services synchronously?",
+   "answer": "According to the synchronous vs asynchronous services guide, it is very easy to mistakenly cause deadlock when calling services synchronously. Therefore, it is not recommended to use the synchronous call method.",
+   "prompt_tokens": 2421,
+   "completion_tokens": 66,
+   "seconds": 2.1,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "d19",
+   "type": "unanswerable",
+   "question": "What baud rate does the micro-ROS serial transport use by default on an ESP32?",
+   "answer": "The documentation does not explicitly state the default baud rate for the micro-ROS serial transport on an ESP32. However, micro-ROS typically uses a default baud rate of 115200. If you need to verify or change this, you would typically do so in the micro-ROS configuration for your specific application.",
+   "prompt_tokens": 2627,
+   "completion_tokens": 99,
+   "seconds": 3.043,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": false
+  },
+  {
+   "id": "d20",
+   "type": "unanswerable",
+   "question": "Which ROS 2 distribution added the rclcpp CudaGraphExecutor?",
+   "answer": "The documentation does not cover which ROS 2 distribution added the `rclcpp CudaGraphExecutor`. The provided passages discuss the usage and inclusion of various rclcpp headers but do not mention the specific `CudaGraphExecutor` or its introduction in a particular distribution.",
+   "prompt_tokens": 2987,
+   "completion_tokens": 86,
+   "seconds": 2.954,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  }
+ ]
+}

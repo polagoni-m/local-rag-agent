@@ -1,0 +1,172 @@
+[
+ {
+  "id": "kd1",
+  "question": "Convert 10 km/h to m/s.",
+  "expected_tool": "convert_units",
+  "n_calls": 1,
+  "n_json_ok": 1,
+  "n_schema_ok": 1,
+  "n_exec_ok": 1,
+  "first_tool": "convert_units",
+  "right_tool_first": true,
+  "used_expected_tool": true,
+  "right_args": true,
+  "answer": "10 km/h is approximately 2.78 m/s.",
+  "completed": true,
+  "n_steps": 2,
+  "stopped": "answer",
+  "seconds": 1.374,
+  "tools_called": [
+   "convert_units"
+  ]
+ },
+ {
+  "id": "kd2",
+  "question": "When was ROS 2 Humble Hawksbill released?",
+  "expected_tool": "ros2_distro_info",
+  "n_calls": 1,
+  "n_json_ok": 1,
+  "n_schema_ok": 1,
+  "n_exec_ok": 1,
+  "first_tool": "ros2_distro_info",
+  "right_tool_first": true,
+  "used_expected_tool": true,
+  "right_args": true,
+  "answer": "ROS 2 Humble Hawksbill was released on May 23, 2022.",
+  "completed": true,
+  "n_steps": 2,
+  "stopped": "answer",
+  "seconds": 1.421,
+  "tools_called": [
+   "ros2_distro_info"
+  ]
+ },
+ {
+  "id": "kd3",
+  "question": "What is 2^10 + 24?",
+  "expected_tool": "calculator",
+  "n_calls": 1,
+  "n_json_ok": 1,
+  "n_schema_ok": 1,
+  "n_exec_ok": 1,
+  "first_tool": "calculator",
+  "right_tool_first": true,
+  "used_expected_tool": true,
+  "right_args": true,
+  "answer": "The result is 1048.",
+  "completed": true,
+  "n_steps": 2,
+  "stopped": "answer",
+  "seconds": 0.957,
+  "tools_called": [
+   "calculator"
+  ]
+ },
+ {
+  "id": "kd4",
+  "question": "How many days was ROS 2 Galactic Geochelone supported, from its release date to its end-of-life date?",
+  "expected_tool": "ros2_distro_info",
+  "n_calls": 2,
+  "n_json_ok": 2,
+  "n_schema_ok": 2,
+  "n_exec_ok": 2,
+  "first_tool": "ros2_distro_info",
+  "right_tool_first": true,
+  "used_expected_tool": true,
+  "right_args": true,
+  "answer": "ROS 2 Galactic Geochelone was supported for 565 days from its release date to its end-of-life date.",
+  "completed": true,
+  "n_steps": 3,
+  "stopped": "answer",
+  "seconds": 2.732,
+  "tools_called": [
+   "ros2_distro_info",
+   "calculator"
+  ]
+ },
+ {
+  "id": "kd5",
+  "question": "Which ros2 command reports the publishing rate of a topic?",
+  "expected_tool": "search_docs",
+  "n_calls": 1,
+  "n_json_ok": 1,
+  "n_schema_ok": 1,
+  "n_exec_ok": 1,
+  "first_tool": "search_docs",
+  "right_tool_first": true,
+  "used_expected_tool": true,
+  "right_args": true,
+  "answer": "The `ros2 topic hz` command reports the publishing rate of a topic. For example, to check the publishing rate of the `/turtle1/pose` topic, you would use:\n\n```bash\n$ ros2 topic hz /turtle1/pose\n```\n\nThis command provides details on the rate at which data is published to the specified topic.",
+  "completed": true,
+  "n_steps": 2,
+  "stopped": "answer",
+  "seconds": 3.311,
+  "tools_called": [
+   "search_docs"
+  ]
+ },
+ {
+  "id": "kd6",
+  "question": "Convert 1500 ms to seconds.",
+  "expected_tool": "convert_units",
+  "n_calls": 1,
+  "n_json_ok": 1,
+  "n_schema_ok": 1,
+  "n_exec_ok": 1,
+  "first_tool": "convert_units",
+  "right_tool_first": true,
+  "used_expected_tool": true,
+  "right_args": true,
+  "answer": "1500 milliseconds is equal to 1.5 seconds.",
+  "completed": true,
+  "n_steps": 2,
+  "stopped": "answer",
+  "seconds": 1.375,
+  "tools_called": [
+   "convert_units"
+  ]
+ },
+ {
+  "id": "kd7",
+  "question": "Who is the ROS Boss of the Lyrical Luth distribution?",
+  "expected_tool": "ros2_distro_info",
+  "n_calls": 1,
+  "n_json_ok": 1,
+  "n_schema_ok": 1,
+  "n_exec_ok": 1,
+  "first_tool": "ros2_distro_info",
+  "right_tool_first": true,
+  "used_expected_tool": true,
+  "right_args": true,
+  "answer": "The ROS Boss of the Lyrical Luth distribution is Shane Loretz.",
+  "completed": true,
+  "n_steps": 2,
+  "stopped": "answer",
+  "seconds": 1.343,
+  "tools_called": [
+   "ros2_distro_info"
+  ]
+ },
+ {
+  "id": "kd8",
+  "question": "Convert 1.5708 radians to degrees.",
+  "expected_tool": "convert_units",
+  "n_calls": 2,
+  "n_json_ok": 2,
+  "n_schema_ok": 2,
+  "n_exec_ok": 1,
+  "first_tool": "calculator",
+  "right_tool_first": false,
+  "used_expected_tool": false,
+  "right_args": false,
+  "answer": "1.5708 radians is approximately 90 degrees.",
+  "completed": true,
+  "n_steps": 3,
+  "stopped": "answer",
+  "seconds": 2.636,
+  "tools_called": [
+   "calculator",
+   "calculator"
+  ]
+ }
+]
