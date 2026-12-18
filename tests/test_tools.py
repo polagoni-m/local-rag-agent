@@ -54,6 +54,9 @@ def test_calls_succeed(reg):
     assert reg.call("calculator", {"expression": "3*60/0.02"}).content["value"] == 9000
     assert reg.call("ros2_distro_info", {"distro": "ROS 2 Iron", "field": "eol_date"}).content == {
         "distro": "Iron Irwini", "eol_date": "December 4, 2024"}
+    # underscores / hyphens / "ROS 2" prefixes are normalised (test-run failure k18 passed "kilted_kaiju")
+    for name in ["iron_irwini", "Iron-Irwini", "ros2 iron", "IRON"]:
+        assert reg.call("ros2_distro_info", {"distro": name, "field": "ros_boss"}).content["distro"] == "Iron Irwini"
     bad = reg.call("ros2_distro_info", {"distro": "orbital"})
     assert not bad.ok and "unknown distribution" in bad.error
     assert len(reg.call("ros2_distro_info", {"distro": "all"}).content["distributions"]) == 2

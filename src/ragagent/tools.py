@@ -223,10 +223,12 @@ class DistroTable:
             return DistroTable(list(csv.DictReader(fh)))
 
     def lookup(self, distro: str, field: str = "all") -> dict:
-        key = re.sub(r"^ros\s*2\s*", "", distro.strip().lower()).strip()
+        key = re.sub(r"[\s_\-]+", " ", distro.strip().lower())
+        key = re.sub(r"^ros ?2 ", "", key).strip()
         if key in ("all", "*", "list"):
             return {"distributions": self.rows}
-        matches = [r for r in self.rows if key and (key in r["distro"].lower() or r["distro"].lower().split()[0] == key.split()[0])]
+        matches = [r for r in self.rows
+                   if key and (key in r["distro"].lower().replace("-", " ") or r["distro"].lower().split()[0] == key.split()[0])]
         if not matches:
             names = ", ".join(r["distro"] for r in self.rows)
             raise ToolError(f"unknown distribution '{distro}'. Known: {names}, or 'all'")
