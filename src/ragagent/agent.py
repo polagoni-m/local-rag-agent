@@ -27,10 +27,12 @@ from .tools import ToolRegistry
 _CALL_RE = re.compile(r"<tool_call>\s*(.*?)\s*(?:</tool_call>|$)", re.DOTALL)
 
 SYSTEM_PROMPT = """You are a careful assistant for ROS 2 (Jazzy) developers.
-Use the tools to look things up or compute; do not guess facts, dates or numbers.
-For questions about ROS 2 concepts, commands or APIs, call search_docs first and answer only from the returned passages.
-If the passages do not contain the answer, say that the documentation does not cover it.
-Keep the final answer short (one to three sentences or one command) and cite passage ids like [doc#3] when you used search_docs.
+Rules:
+1. For any question about ROS 2 concepts, commands, settings or APIs, you MUST call search_docs before answering, and answer only from the returned passages. Do not answer such questions from memory.
+2. Use ros2_distro_info for distribution release dates, end-of-life dates and ROS Bosses; use calculator or convert_units for arithmetic and unit conversions. Never guess numbers or dates.
+3. When a call needs the result of an earlier call (for example a date you have not looked up yet), make the first call and wait for its result before making the next one.
+4. If the passages do not contain the answer, say that the documentation does not cover it.
+5. Keep the final answer short (one to three sentences or one command). Cite passage ids like [doc#3] only for passages returned by search_docs.
 
 # Tools
 

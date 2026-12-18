@@ -1,0 +1,118 @@
+{
+ "note": "dev split, agent system prompt v1 (before revision)",
+ "qa": {
+  "modes": {
+   "closed_book": {
+    "n": 20,
+    "accuracy": 0.4,
+    "n_correct": 8,
+    "answerable_accuracy": 0.4444,
+    "n_answerable": 18,
+    "abstention_accuracy": 0.0,
+    "n_unanswerable": 2,
+    "by_type": {
+     "command": {
+      "n": 6,
+      "correct": 1
+     },
+     "factoid": {
+      "n": 11,
+      "correct": 6
+     },
+     "reasoning": {
+      "n": 1,
+      "correct": 1
+     },
+     "unanswerable": {
+      "n": 2,
+      "correct": 0
+     }
+    },
+    "median_seconds": 0.523,
+    "median_completion_tokens": 19.0
+   },
+   "rag": {
+    "n": 20,
+    "accuracy": 1.0,
+    "n_correct": 20,
+    "answerable_accuracy": 1.0,
+    "n_answerable": 18,
+    "abstention_accuracy": 1.0,
+    "n_unanswerable": 2,
+    "by_type": {
+     "command": {
+      "n": 6,
+      "correct": 6
+     },
+     "factoid": {
+      "n": 11,
+      "correct": 11
+     },
+     "reasoning": {
+      "n": 1,
+      "correct": 1
+     },
+     "unanswerable": {
+      "n": 2,
+      "correct": 2
+     }
+    },
+    "median_seconds": 0.996,
+    "median_completion_tokens": 24.5
+   },
+   "agent": {
+    "n": 20,
+    "accuracy": 0.8,
+    "n_correct": 16,
+    "answerable_accuracy": 0.7778,
+    "n_answerable": 18,
+    "abstention_accuracy": 1.0,
+    "n_unanswerable": 2,
+    "by_type": {
+     "command": {
+      "n": 6,
+      "correct": 5
+     },
+     "factoid": {
+      "n": 11,
+      "correct": 8
+     },
+     "reasoning": {
+      "n": 1,
+      "correct": 1
+     },
+     "unanswerable": {
+      "n": 2,
+      "correct": 2
+     }
+    },
+    "median_seconds": 2.078,
+    "median_completion_tokens": 72.5
+   }
+  }
+ },
+ "tools": {
+  "summary": {
+   "n_tasks": 8,
+   "n_tool_calls": 9,
+   "valid_json_rate": 1.0,
+   "schema_valid_rate": 1.0,
+   "executed_ok_rate": 0.8889,
+   "right_tool_first_rate": 0.75,
+   "used_expected_tool_rate": 0.75,
+   "right_args_rate": 0.75,
+   "task_completion_rate": 0.75,
+   "n_completed": 6,
+   "no_tool_call_tasks": 1,
+   "max_steps_hit": 0,
+   "mean_calls_per_task": 1.125,
+   "median_seconds": 1.525,
+   "first_tool_counts": {
+    "convert_units": 2,
+    "ros2_distro_info": 3,
+    "calculator": 2,
+    "none": 1
+   }
+  }
+ }
+}
