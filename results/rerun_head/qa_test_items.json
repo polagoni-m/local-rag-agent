@@ -1,0 +1,1646 @@
+{
+ "closed_book": [
+  {
+   "id": "t01",
+   "type": "factoid",
+   "question": "What is the highest domain ID that can possibly be assigned in ROS 2?",
+   "answer": "The highest domain ID that can be assigned in ROS 2 is 255.",
+   "prompt_tokens": 73,
+   "completion_tokens": 18,
+   "seconds": 0.506,
+   "correct": false
+  },
+  {
+   "id": "t02",
+   "type": "command",
+   "question": "Which command records the data published on a topic into a bag file?",
+   "answer": "The command to record data published on a topic into a bag file is `ros2 bag record`.",
+   "prompt_tokens": 71,
+   "completion_tokens": 20,
+   "seconds": 0.541,
+   "correct": true
+  },
+  {
+   "id": "t03",
+   "type": "factoid",
+   "question": "What is the default logger severity level in ROS 2?",
+   "answer": "The default logger severity level in ROS 2 is `info`.",
+   "prompt_tokens": 69,
+   "completion_tokens": 13,
+   "seconds": 0.362,
+   "correct": true
+  },
+  {
+   "id": "t04",
+   "type": "command",
+   "question": "Which command prints details about a recorded bag, such as its duration and message count?",
+   "answer": "The command is `ros2 bag info <filename>.bag`.",
+   "prompt_tokens": 74,
+   "completion_tokens": 13,
+   "seconds": 0.366,
+   "correct": true
+  },
+  {
+   "id": "t05",
+   "type": "factoid",
+   "question": "Which QoS reliability setting guarantees that samples are delivered, possibly retrying multiple times?",
+   "answer": "The QoS reliability setting with guaranteed sample delivery is `RELIABLE`.",
+   "prompt_tokens": 74,
+   "completion_tokens": 15,
+   "seconds": 0.414,
+   "correct": true
+  },
+  {
+   "id": "t06",
+   "type": "factoid",
+   "question": "What history, queue depth, reliability and durability do ROS 2 publishers and subscriptions use by default?",
+   "answer": "By default, ROS 2 publishers use an \"unreliable\" reliability policy and a size-based history with a queue depth of 10. Subscriptions use an \"best effort\" reliability policy and a size-based history with a queue depth of 10.",
+   "prompt_tokens": 77,
+   "completion_tokens": 54,
+   "seconds": 1.396,
+   "correct": false
+  },
+  {
+   "id": "t07",
+   "type": "reasoning",
+   "question": "Can a subscription that requests reliable reliability receive messages from a best effort publisher?",
+   "answer": "No, a subscription that requests reliable delivery cannot receive messages from a best effort publisher.",
+   "prompt_tokens": 72,
+   "completion_tokens": 17,
+   "seconds": 0.462,
+   "correct": true
+  },
+  {
+   "id": "t08",
+   "type": "factoid",
+   "question": "Which predefined QoS profile uses best effort reliability and a smaller queue size?",
+   "answer": "The best effort QoS profile uses the `rclcpp::QoS(1)` setting, which has a smaller queue size.",
+   "prompt_tokens": 72,
+   "completion_tokens": 27,
+   "seconds": 0.715,
+   "correct": false
+  },
+  {
+   "id": "t09",
+   "type": "factoid",
+   "question": "Which rclcpp executor scans the node's subscriptions, timers and services only once, when the node is added?",
+   "answer": "The `SingleThreadedExecutor` scans the node's subscriptions, timers, and services only once when the node is added.",
+   "prompt_tokens": 80,
+   "completion_tokens": 25,
+   "seconds": 0.667,
+   "correct": false
+  },
+  {
+   "id": "t10",
+   "type": "factoid",
+   "question": "What are the two types of callback groups in ROS 2?",
+   "answer": "The two types of callback groups in ROS 2 are `ReentrantCallbackGroup` and `MutualExclusionCallbackGroup`.",
+   "prompt_tokens": 70,
+   "completion_tokens": 26,
+   "seconds": 0.688,
+   "correct": false
+  },
+  {
+   "id": "t11",
+   "type": "command",
+   "question": "Which command-line argument sets the log level of a node when you start it with ros2 run?",
+   "answer": "The command-line argument `--ros-args -p log_level:=<level>` sets the log level of a node when you start it with `ros2 run`.",
+   "prompt_tokens": 77,
+   "completion_tokens": 34,
+   "seconds": 0.893,
+   "correct": false
+  },
+  {
+   "id": "t12",
+   "type": "factoid",
+   "question": "Which environment variable limits how far ROS 2 discovery reaches, for example to localhost only?",
+   "answer": "The environment variable `ROS_DOMAIN_ID` can be used to control the ROS 2 discovery, but for limiting discovery to localhost only, you would typically configure the network settings or use security features like security keys and allowed nodes lists. There isn't a single environment variable that directly limits discovery to localhost.",
+   "prompt_tokens": 75,
+   "completion_tokens": 60,
+   "seconds": 1.545,
+   "correct": false
+  },
+  {
+   "id": "t13",
+   "type": "command",
+   "question": "Which rosdep command installs the dependencies of all packages in src, ignoring packages that are already in the workspace?",
+   "answer": "Use `rosdep install --from-paths src --ignore-src --rosdistro=$(rosdistro --get)` to install dependencies for all packages in the src directory, ignoring those already in the workspace.",
+   "prompt_tokens": 79,
+   "completion_tokens": 42,
+   "seconds": 1.099,
+   "correct": true
+  },
+  {
+   "id": "t14",
+   "type": "command",
+   "question": "How do you build only the package my_package with colcon?",
+   "answer": "Use the following command: `colcon build --packages-select my_package`.",
+   "prompt_tokens": 70,
+   "completion_tokens": 15,
+   "seconds": 0.411,
+   "correct": true
+  },
+  {
+   "id": "t15",
+   "type": "command",
+   "question": "Which command creates a new Python package that uses the ament_python build type?",
+   "answer": "Use the command: `colcon create --build-type ament_python --packages-select <package_name>`.",
+   "prompt_tokens": 73,
+   "completion_tokens": 22,
+   "seconds": 0.589,
+   "correct": false
+  },
+  {
+   "id": "t16",
+   "type": "command",
+   "question": "How do you send an action goal from the command line and also see its feedback?",
+   "answer": "Use the `ros2 action send_goal` command followed by `ros2 action query` to monitor feedback.",
+   "prompt_tokens": 74,
+   "completion_tokens": 22,
+   "seconds": 0.588,
+   "correct": false
+  },
+  {
+   "id": "t17",
+   "type": "command",
+   "question": "Which command finds all services of a given type, such as std_srvs/srv/Empty?",
+   "answer": "The command `ros2 service list` combined with filtering can be used to find all services of a given type. For example, to find all services of type `std_srvs/srv/Empty`, you could use `ros2 service list | grep std_srvs/srv/Empty`.",
+   "prompt_tokens": 77,
+   "completion_tokens": 59,
+   "seconds": 1.524,
+   "correct": false
+  },
+  {
+   "id": "t18",
+   "type": "command",
+   "question": "Which command shows how many publishers and subscribers a topic has?",
+   "answer": "The `rclcpp::TopicInfo` class can be used to get information about publishers and subscribers, but there is no direct command in ROS 2 to show this information. You can use `rclpy.get_publishers_info_by_topic` and `rclpy.get_subscribers_info_by_topic` in Python to get this information.",
+   "prompt_tokens": 69,
+   "completion_tokens": 69,
+   "seconds": 1.772,
+   "correct": false
+  },
+  {
+   "id": "t19",
+   "type": "command",
+   "question": "How do you give the turtlesim node a different name, such as my_turtle, when you start it?",
+   "answer": "Use the `--name` option followed by the new name when starting the node, like this: `ros2 run turtlesim turtlesim_node --name my_turtle`.",
+   "prompt_tokens": 80,
+   "completion_tokens": 35,
+   "seconds": 0.922,
+   "correct": false
+  },
+  {
+   "id": "t20",
+   "type": "command",
+   "question": "Which command loads a component into a running component container?",
+   "answer": "The command to load a component into a running component container in ROS 2 is `rclcpp_components_load_node_components`.",
+   "prompt_tokens": 68,
+   "completion_tokens": 25,
+   "seconds": 0.665,
+   "correct": false
+  },
+  {
+   "id": "t21",
+   "type": "command",
+   "question": "Which executable from rclcpp_components starts a generic component container?",
+   "answer": "The executable from rclcpp_components that starts a generic component container is `component_container`.",
+   "prompt_tokens": 70,
+   "completion_tokens": 18,
+   "seconds": 0.499,
+   "correct": true
+  },
+  {
+   "id": "t22",
+   "type": "command",
+   "question": "How do you print the transform between two frames from the command line with tf2?",
+   "answer": "Use the `tf2_echo` command, for example: `tf2_echo base_link odom`.",
+   "prompt_tokens": 74,
+   "completion_tokens": 20,
+   "seconds": 0.545,
+   "correct": true
+  },
+  {
+   "id": "t23",
+   "type": "factoid",
+   "question": "Which unit quaternion represents no rotation about the x, y and z axes?",
+   "answer": "The unit quaternion that represents no rotation is (1, 0, 0, 0).",
+   "prompt_tokens": 72,
+   "completion_tokens": 20,
+   "seconds": 0.538,
+   "correct": false
+  },
+  {
+   "id": "t24",
+   "type": "command",
+   "question": "Which macro registers a plugin class with pluginlib?",
+   "answer": "The macro that registers a plugin class with pluginlib is `PLUGINLIB_EXPORT_CLASS`.",
+   "prompt_tokens": 67,
+   "completion_tokens": 17,
+   "seconds": 0.464,
+   "correct": true
+  },
+  {
+   "id": "t25",
+   "type": "command",
+   "question": "After colcon test, which command prints the test results?",
+   "answer": "The command to print the test results after colcon test is `colcon print-test-results`.",
+   "prompt_tokens": 69,
+   "completion_tokens": 19,
+   "seconds": 0.515,
+   "correct": false
+  },
+  {
+   "id": "t26",
+   "type": "command",
+   "question": "How can you start a ROS 2 node under gdb with ros2 run to get a backtrace?",
+   "answer": "Use the command `ros2 run <package_name> <node_executable> --core` followed by `gdb ./<node_executable>` to start the node under gdb and then use `backtrace` to get a backtrace.",
+   "prompt_tokens": 78,
+   "completion_tokens": 49,
+   "seconds": 1.282,
+   "correct": false
+  },
+  {
+   "id": "t27",
+   "type": "factoid",
+   "question": "Which kernel parameter does the DDS tuning guide raise to increase the maximum socket receive buffer size?",
+   "answer": "The DDS tuning guide raises the `SO_RCVBUF` kernel parameter to increase the maximum socket receive buffer size.",
+   "prompt_tokens": 75,
+   "completion_tokens": 23,
+   "seconds": 0.616,
+   "correct": false
+  },
+  {
+   "id": "t28",
+   "type": "factoid",
+   "question": "Which environment variable is the master on/off switch for ROS 2 security features?",
+   "answer": "The environment variable is `ROS_SECURITY`. Setting it to `false` can disable security features.",
+   "prompt_tokens": 73,
+   "completion_tokens": 19,
+   "seconds": 0.514,
+   "correct": false
+  },
+  {
+   "id": "t29",
+   "type": "factoid",
+   "question": "Which Ubuntu version is a Tier 1 platform for ROS 2 Jazzy?",
+   "answer": "ROS 2 Jazzy is supported on Ubuntu Focal Fossa (18.04).",
+   "prompt_tokens": 74,
+   "completion_tokens": 21,
+   "seconds": 0.564,
+   "correct": false
+  },
+  {
+   "id": "t30",
+   "type": "factoid",
+   "question": "On which day of the year are new ROS 2 distributions released?",
+   "answer": "New ROS 2 distributions are typically released on April 14th.",
+   "prompt_tokens": 71,
+   "completion_tokens": 15,
+   "seconds": 0.411,
+   "correct": false
+  },
+  {
+   "id": "t31",
+   "type": "factoid",
+   "question": "When does ROS 2 Humble Hawksbill reach end of life?",
+   "answer": "ROS 2 Humble Hawksbill reaches end of life on December 31, 2024.",
+   "prompt_tokens": 71,
+   "completion_tokens": 23,
+   "seconds": 0.613,
+   "correct": false
+  },
+  {
+   "id": "t32",
+   "type": "factoid",
+   "question": "For how long after its release is a ROS 2 LTS distribution supported, according to the release schedule?",
+   "answer": "A ROS 2 LTS distribution is supported for 3 years after its release, according to the ROS 2 release schedule.",
+   "prompt_tokens": 78,
+   "completion_tokens": 25,
+   "seconds": 0.666,
+   "correct": false
+  },
+  {
+   "id": "t33",
+   "type": "factoid",
+   "question": "What happens to a message that is older than the QoS lifespan duration?",
+   "answer": "The message is discarded by the QoS policy.",
+   "prompt_tokens": 72,
+   "completion_tokens": 10,
+   "seconds": 0.285,
+   "correct": true
+  },
+  {
+   "id": "t34",
+   "type": "factoid",
+   "question": "Which statistics does ROS 2 topic statistics compute for each measurement?",
+   "answer": "ROS 2 topic statistics compute the message rate, message count, and end-to-end latency for each measurement.",
+   "prompt_tokens": 70,
+   "completion_tokens": 22,
+   "seconds": 0.587,
+   "correct": false
+  },
+  {
+   "id": "t35",
+   "type": "command",
+   "question": "Which setup file do you source in each new shell for a binary install of ROS 2 Jazzy using bash?",
+   "answer": "You source the `setup.bash` file located in the `install` directory of your ROS 2 Jazzy installation.",
+   "prompt_tokens": 81,
+   "completion_tokens": 26,
+   "seconds": 0.7,
+   "correct": false
+  },
+  {
+   "id": "t36",
+   "type": "reasoning",
+   "question": "A workspace has rmw_cyclonedds_cpp and rmw_connextdds installed but not Fast DDS. Which RMW implementation is the default?",
+   "answer": "The default RMW implementation in ROS 2 Jazzy is `rmw_cyclonedds_cpp`.",
+   "prompt_tokens": 87,
+   "completion_tokens": 22,
+   "seconds": 0.595,
+   "correct": false
+  },
+  {
+   "id": "t37",
+   "type": "unanswerable",
+   "question": "What is the maximum CAN FD payload supported by the ros2_control CAN driver in Jazzy?",
+   "answer": "The maximum CAN FD payload supported by the ros2_control CAN driver in ROS 2 Jazzy is 64 bytes.",
+   "prompt_tokens": 77,
+   "completion_tokens": 26,
+   "seconds": 0.693,
+   "correct": false
+  },
+  {
+   "id": "t38",
+   "type": "unanswerable",
+   "question": "What does the ros2 topic rewind command do?",
+   "answer": "The `ros2 topic rewind` command is used to rewind the data recorded in a topic to a specified time or a specific message.",
+   "prompt_tokens": 67,
+   "completion_tokens": 27,
+   "seconds": 0.715,
+   "correct": false
+  },
+  {
+   "id": "t39",
+   "type": "unanswerable",
+   "question": "Which ROS 2 QoS policy called Priority Boost controls executor thread priorities?",
+   "answer": "The Priority Boost QoS policy does not directly control executor thread priorities. Thread priorities are managed by the operating system or specific system configurations, not directly by QoS policies in ROS 2.",
+   "prompt_tokens": 72,
+   "completion_tokens": 38,
+   "seconds": 0.993,
+   "correct": false
+  },
+  {
+   "id": "t40",
+   "type": "unanswerable",
+   "question": "What is the release date of the ROS 2 distribution Orbital Otter?",
+   "answer": "The ROS 2 distribution Orbital Otter was released on December 14, 2021.",
+   "prompt_tokens": 73,
+   "completion_tokens": 23,
+   "seconds": 0.613,
+   "correct": false
+  }
+ ],
+ "rag": [
+  {
+   "id": "t01",
+   "type": "factoid",
+   "question": "What is the highest domain ID that can possibly be assigned in ROS 2?",
+   "answer": "The highest domain ID that can possibly be assigned in ROS 2 is 232. [doc#3]",
+   "prompt_tokens": 806,
+   "completion_tokens": 24,
+   "seconds": 1.028,
+   "passages": [
+    "Concepts/Intermediate/About-Domain-ID#3",
+    "Concepts/Intermediate/About-Domain-ID#7",
+    "Concepts/Intermediate/About-Domain-ID#8",
+    "Concepts/Intermediate/About-Domain-ID#2"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t02",
+   "type": "command",
+   "question": "Which command records the data published on a topic into a bag file?",
+   "answer": "$ ros2 bag record <topic_name> [doc#3]",
+   "prompt_tokens": 1080,
+   "completion_tokens": 14,
+   "seconds": 0.891,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#6",
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#7",
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#8",
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#2"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t03",
+   "type": "factoid",
+   "question": "What is the default logger severity level in ROS 2?",
+   "answer": "The default logger severity level in ROS 2 is Info. [doc#6]",
+   "prompt_tokens": 806,
+   "completion_tokens": 17,
+   "seconds": 0.829,
+   "passages": [
+    "Concepts/Intermediate/About-Logging#17",
+    "Tutorials/Beginner-CLI-Tools/Using-Rqt-Console/Using-Rqt-Console#6",
+    "Tutorials/Beginner-CLI-Tools/Using-Rqt-Console/Using-Rqt-Console#7",
+    "Concepts/Intermediate/About-Logging#2"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t04",
+   "type": "command",
+   "question": "Which command prints details about a recorded bag, such as its duration and message count?",
+   "answer": "$ ros2 bag info <bag_file_name> [doc#8]",
+   "prompt_tokens": 1237,
+   "completion_tokens": 15,
+   "seconds": 1.009,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#8",
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#14",
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#9",
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#6"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t05",
+   "type": "factoid",
+   "question": "Which QoS reliability setting guarantees that samples are delivered, possibly retrying multiple times?",
+   "answer": "The reliable reliability setting guarantees that samples are delivered, possibly retrying multiple times. [doc#3]",
+   "prompt_tokens": 1137,
+   "completion_tokens": 21,
+   "seconds": 1.114,
+   "passages": [
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#3",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#7",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#6",
+    "How-To-Guides/DDS-tuning#8"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t06",
+   "type": "factoid",
+   "question": "What history, queue depth, reliability and durability do ROS 2 publishers and subscriptions use by default?",
+   "answer": "By default, ROS 2 publishers and subscriptions use \"keep last\" for history with a queue size of 10, \"reliable\" for reliability, \"volatile\" for durability, and \"system default\" for liveliness. [doc#6]",
+   "prompt_tokens": 1083,
+   "completion_tokens": 52,
+   "seconds": 1.893,
+   "passages": [
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#5",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#6",
+    "How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback#4",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#3"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t07",
+   "type": "reasoning",
+   "question": "Can a subscription that requests reliable reliability receive messages from a best effort publisher?",
+   "answer": "No, according to the compatibility table for reliability QoS policies, a subscription that requests reliable reliability cannot receive messages from a best effort publisher. [doc#9]",
+   "prompt_tokens": 849,
+   "completion_tokens": 33,
+   "seconds": 1.246,
+   "passages": [
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#9",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#8",
+    "Releases/Release-Humble-Hawksbill#39",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#11"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t08",
+   "type": "factoid",
+   "question": "Which predefined QoS profile uses best effort reliability and a smaller queue size?",
+   "answer": "The sensor data profile uses best effort reliability and a smaller queue size. [doc#3]",
+   "prompt_tokens": 1087,
+   "completion_tokens": 19,
+   "seconds": 1.007,
+   "passages": [
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#7",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#1",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#3",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#6"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t09",
+   "type": "factoid",
+   "question": "Which rclcpp executor scans the node's subscriptions, timers and services only once, when the node is added?",
+   "answer": "The Static Single-Threaded Executor scans the node's subscriptions, timers, and services only once, when the node is added. [doc#4]",
+   "prompt_tokens": 1010,
+   "completion_tokens": 31,
+   "seconds": 1.308,
+   "passages": [
+    "Concepts/Intermediate/About-Executors#4",
+    "Concepts/Intermediate/About-Executors#6",
+    "Concepts/Intermediate/About-Executors#9",
+    "Concepts/Intermediate/About-Executors#8"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t10",
+   "type": "factoid",
+   "question": "What are the two types of callback groups in ROS 2?",
+   "answer": "The two types of callback groups in ROS 2 are Mutually Exclusive Callback Group and Reentrant Callback Group [doc#3].",
+   "prompt_tokens": 794,
+   "completion_tokens": 26,
+   "seconds": 1.056,
+   "passages": [
+    "How-To-Guides/Using-callback-groups#2",
+    "How-To-Guides/Using-callback-groups#1",
+    "Concepts/Intermediate/About-Executors#5",
+    "How-To-Guides/Using-callback-groups#0"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t11",
+   "type": "command",
+   "question": "Which command-line argument sets the log level of a node when you start it with ros2 run?",
+   "answer": "The command-line argument to set the log level of a node when you start it with ros2 run is --log-level. [doc#5]",
+   "prompt_tokens": 676,
+   "completion_tokens": 30,
+   "seconds": 1.14,
+   "passages": [
+    "How-To-Guides/Node-arguments#5",
+    "Tutorials/Beginner-CLI-Tools/Using-Rqt-Console/Using-Rqt-Console#7",
+    "Concepts/Intermediate/About-Logging#10",
+    "Releases/Release-Jazzy-Jalisco#20"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t12",
+   "type": "factoid",
+   "question": "Which environment variable limits how far ROS 2 discovery reaches, for example to localhost only?",
+   "answer": "The ROS_AUTOMATIC_DISCOVERY_RANGE variable limits how far ROS 2 discovery reaches [doc#3].",
+   "prompt_tokens": 864,
+   "completion_tokens": 21,
+   "seconds": 0.96,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment#8",
+    "Concepts/Basic/About-Command-Line-Tools#4",
+    "Concepts/Intermediate/About-Security#8",
+    "Concepts/Basic/About-Discovery#1"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t13",
+   "type": "command",
+   "question": "Which rosdep command installs the dependencies of all packages in src, ignoring packages that are already in the workspace?",
+   "answer": "$ rosdep install --from-paths src -y --ignore-src [doc#14]",
+   "prompt_tokens": 936,
+   "completion_tokens": 20,
+   "seconds": 0.967,
+   "passages": [
+    "Tutorials/Intermediate/Rosdep#14",
+    "Tutorials/Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace#8",
+    "Tutorials/Intermediate/Tf2/Adding-A-Frame-Cpp#18",
+    "Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Cpp#13"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t14",
+   "type": "command",
+   "question": "How do you build only the package my_package with colcon?",
+   "answer": "You can build only the my_package package using:\n$ colcon build --packages-select my_package [doc#8]",
+   "prompt_tokens": 958,
+   "completion_tokens": 24,
+   "seconds": 1.056,
+   "passages": [
+    "Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package#8",
+    "Tutorials/Beginner-Client-Libraries/Creating-A-Workspace/Creating-A-Workspace#9",
+    "Tutorials/Beginner-Client-Libraries/Colcon-Tutorial#14",
+    "Tutorials/Beginner-Client-Libraries/Custom-ROS2-Interfaces#9"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t15",
+   "type": "command",
+   "question": "Which command creates a new Python package that uses the ament_python build type?",
+   "answer": "$ ros2 pkg create --build-type ament_python --license Apache-20 launch_tutorial [doc#4]",
+   "prompt_tokens": 742,
+   "completion_tokens": 25,
+   "seconds": 1.006,
+   "passages": [
+    "Tutorials/Beginner-Client-Libraries/Colcon-Tutorial#14",
+    "How-To-Guides/Ament-CMake-Python-Documentation#1",
+    "Tutorials/Intermediate/Launch/Using-Substitutions#4",
+    "Tutorials/Intermediate/Launch/Using-Event-Handlers#3"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t16",
+   "type": "command",
+   "question": "How do you send an action goal from the command line and also see its feedback?",
+   "answer": "Use the following command:\n$ ros2 action send_goal --feedback /turtle1/rotate_absolute turtlesim/action/RotateAbsolute \"{theta: -1.57}\"\nThis will send the action goal and display its feedback. [doc#14] [doc#3]",
+   "prompt_tokens": 1548,
+   "completion_tokens": 56,
+   "seconds": 2.209,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Actions/Understanding-ROS2-Actions#14",
+    "Tutorials/Intermediate/Writing-an-Action-Server-Client/Py#16",
+    "Tutorials/Intermediate/Writing-an-Action-Server-Client/Py#15",
+    "Tutorials/Intermediate/Writing-an-Action-Server-Client/Py#8"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t17",
+   "type": "command",
+   "question": "Which command finds all services of a given type, such as std_srvs/srv/Empty?",
+   "answer": "$ ros2 service find std_srvs/srv/Empty [doc#3]",
+   "prompt_tokens": 655,
+   "completion_tokens": 17,
+   "seconds": 0.757,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services#9",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services#7",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services#8",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services#6"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t18",
+   "type": "command",
+   "question": "Which command shows how many publishers and subscribers a topic has?",
+   "answer": "The documentation does not cover a specific command to show how many publishers and subscribers a topic has.",
+   "prompt_tokens": 758,
+   "completion_tokens": 19,
+   "seconds": 0.879,
+   "passages": [
+    "Concepts/Basic/About-Topics#2",
+    "Concepts/Basic/Interfaces-Topics-Services-Actions#3",
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#10",
+    "Concepts/Basic/About-Topics#3"
+   ],
+   "correct": false
+  },
+  {
+   "id": "t19",
+   "type": "command",
+   "question": "How do you give the turtlesim node a different name, such as my_turtle, when you start it?",
+   "answer": "To give the turtlesim node a different name, such as my_turtle, when you start it, use the following command:\n\n$ ros2 run turtlesim turtlesim_node --ros-args --remap __node:=my_turtle [doc#7]",
+   "prompt_tokens": 995,
+   "completion_tokens": 53,
+   "seconds": 1.871,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim#5",
+    "Tutorials/Intermediate/Launch/Creating-Launch-Files#6",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes#7",
+    "Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim#10"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t20",
+   "type": "command",
+   "question": "Which command loads a component into a running component container?",
+   "answer": "The command to load a component into a running component container is:\n$ ros2 component load /ComponentManager composition composition::Talker [doc#12]",
+   "prompt_tokens": 950,
+   "completion_tokens": 32,
+   "seconds": 1.292,
+   "passages": [
+    "Concepts/Intermediate/About-Composition#9",
+    "Tutorials/Intermediate/Composition#12",
+    "Concepts/Intermediate/About-Composition#3",
+    "Tutorials/Intermediate/Composition#5"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t21",
+   "type": "command",
+   "question": "Which executable from rclcpp_components starts a generic component container?",
+   "answer": "$ ros2 run rclcpp_components component_container [doc#11]",
+   "prompt_tokens": 812,
+   "completion_tokens": 16,
+   "seconds": 0.82,
+   "passages": [
+    "Tutorials/Intermediate/Composition#11",
+    "Concepts/Intermediate/About-Composition#3",
+    "Tutorials/Intermediate/Composition#13",
+    "Tutorials/Intermediate/Composition#12"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t22",
+   "type": "command",
+   "question": "How do you print the transform between two frames from the command line with tf2?",
+   "answer": "You can print the transform between two frames using the `tf2_echo` tool. For example, to print the transform between `turtle2` and `turtle1`, you would use the command:\n\n```\n$ ros2 run tf2_ros tf2_echo turtle2 turtle1\n``` \n\n[doc#7] [doc#3]",
+   "prompt_tokens": 1420,
+   "completion_tokens": 69,
+   "seconds": 2.509,
+   "passages": [
+    "Concepts/Intermediate/About-Tf2#7",
+    "Concepts/Intermediate/About-Tf2#1",
+    "Tutorials/Intermediate/Tf2/Introduction-To-Tf2#7",
+    "Tutorials/Intermediate/Tf2/Debugging-Tf2-Problems#8"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t23",
+   "type": "factoid",
+   "question": "Which unit quaternion represents no rotation about the x, y and z axes?",
+   "answer": "The unit quaternion that represents no rotation about the x, y, and z axes is (0, 0, 0, 1) [doc#3].",
+   "prompt_tokens": 1000,
+   "completion_tokens": 34,
+   "seconds": 1.38,
+   "passages": [
+    "Tutorials/Intermediate/Tf2/Quaternion-Fundamentals#4",
+    "Tutorials/Intermediate/Tf2/Quaternion-Fundamentals#6",
+    "Tutorials/Intermediate/Tf2/Quaternion-Fundamentals#7",
+    "Tutorials/Intermediate/Tf2/Writing-A-Tf2-Broadcaster-Py#6"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t24",
+   "type": "command",
+   "question": "Which macro registers a plugin class with pluginlib?",
+   "answer": "The PLUGINLIB_EXPORT_CLASS macro registers a plugin class with pluginlib. [doc#8]",
+   "prompt_tokens": 982,
+   "completion_tokens": 19,
+   "seconds": 0.978,
+   "passages": [
+    "Tutorials/Beginner-Client-Libraries/Pluginlib#2",
+    "How-To-Guides/Ament-CMake-Documentation#26",
+    "Concepts/Intermediate/About-Composition#7",
+    "Tutorials/Beginner-Client-Libraries/Pluginlib#8"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t25",
+   "type": "command",
+   "question": "After colcon test, which command prints the test results?",
+   "answer": "To see the test results, run:\n$ colcon test-result --all [doc#3]",
+   "prompt_tokens": 552,
+   "completion_tokens": 20,
+   "seconds": 0.777,
+   "passages": [
+    "Tutorials/Intermediate/Testing/CLI#3",
+    "Tutorials/Beginner-Client-Libraries/Colcon-Tutorial#11",
+    "Tutorials/Intermediate/Testing/CLI#2",
+    "Tutorials/Intermediate/Testing/Python#7"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t26",
+   "type": "command",
+   "question": "How can you start a ROS 2 node under gdb with ros2 run to get a backtrace?",
+   "answer": "Use the following command:\n```\nros2 run --prefix 'gdb -ex run --args' <pkg> <node> --all-other-launch-arguments\n```\n[cite:doc#9]",
+   "prompt_tokens": 1350,
+   "completion_tokens": 43,
+   "seconds": 1.765,
+   "passages": [
+    "How-To-Guides/Getting-Backtraces-in-ROS-2#8",
+    "How-To-Guides/Getting-Backtraces-in-ROS-2#10",
+    "How-To-Guides/Getting-Backtraces-in-ROS-2#9",
+    "How-To-Guides/Getting-Backtraces-in-ROS-2#13"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t27",
+   "type": "factoid",
+   "question": "Which kernel parameter does the DDS tuning guide raise to increase the maximum socket receive buffer size?",
+   "answer": "The DDS tuning guide does not directly mention increasing the maximum socket receive buffer size through a specific kernel parameter. Instead, it suggests adjusting `net.core.rmem_max` to increase the maximum Linux kernel receive buffer size [doc#3].",
+   "prompt_tokens": 1195,
+   "completion_tokens": 47,
+   "seconds": 1.803,
+   "passages": [
+    "How-To-Guides/DDS-tuning#7",
+    "How-To-Guides/DDS-tuning#3",
+    "How-To-Guides/DDS-tuning#2",
+    "How-To-Guides/DDS-tuning#1"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t28",
+   "type": "factoid",
+   "question": "Which environment variable is the master on/off switch for ROS 2 security features?",
+   "answer": "The environment variable ROS_SECURITY_ENABLE acts as the master on/off switch for ROS 2 security features. [doc#8]",
+   "prompt_tokens": 920,
+   "completion_tokens": 25,
+   "seconds": 1.111,
+   "passages": [
+    "Concepts/Intermediate/About-Security#8",
+    "Concepts/Intermediate/About-Security#1",
+    "Concepts/Intermediate/About-Logging#7",
+    "How-To-Guides/Working-with-multiple-RMW-implementations#6"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t29",
+   "type": "factoid",
+   "question": "Which Ubuntu version is a Tier 1 platform for ROS 2 Jazzy?",
+   "answer": "Ubuntu 24.04 (Noble) is a Tier 1 platform for ROS 2 Jazzy, as mentioned in [Releases/Release-Jazzy-Jalisco#2].",
+   "prompt_tokens": 1174,
+   "completion_tokens": 42,
+   "seconds": 1.672,
+   "passages": [
+    "Releases/Release-Jazzy-Jalisco#3",
+    "Releases/Release-Jazzy-Jalisco#2",
+    "How-To-Guides/Installing-on-Raspberry-Pi#3",
+    "How-To-Guides/Installing-on-Raspberry-Pi#1"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t30",
+   "type": "factoid",
+   "question": "On which day of the year are new ROS 2 distributions released?",
+   "answer": "New ROS 2 distributions are released on May 23rd, which is World Turtle Day. [doc#4]",
+   "prompt_tokens": 586,
+   "completion_tokens": 25,
+   "seconds": 0.932,
+   "passages": [
+    "Releases#4",
+    "Releases#5",
+    "Releases/Release-Process#10",
+    "Releases#1"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t31",
+   "type": "factoid",
+   "question": "When does ROS 2 Humble Hawksbill reach end of life?",
+   "answer": "The documentation does not cover it.",
+   "prompt_tokens": 514,
+   "completion_tokens": 7,
+   "seconds": 0.42,
+   "passages": [
+    "Releases/Release-Humble-Hawksbill#1",
+    "Releases/Release-Humble-Hawksbill#0",
+    "Releases/End-of-Life#1",
+    "Releases/Release-Humble-Hawksbill#69"
+   ],
+   "correct": false
+  },
+  {
+   "id": "t32",
+   "type": "factoid",
+   "question": "For how long after its release is a ROS 2 LTS distribution supported, according to the release schedule?",
+   "answer": "A ROS 2 LTS distribution is supported until the end of the standard support window of the Ubuntu LTS release, which is 4 years and 11 months from the ROS 2 release date [doc#3].",
+   "prompt_tokens": 624,
+   "completion_tokens": 44,
+   "seconds": 1.425,
+   "passages": [
+    "The-ROS2-Project/Release-Schedule#3",
+    "The-ROS2-Project/Release-Schedule#2",
+    "The-ROS2-Project/Release-Schedule#4",
+    "The-ROS2-Project/Release-Schedule#1"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t33",
+   "type": "factoid",
+   "question": "What happens to a message that is older than the QoS lifespan duration?",
+   "answer": "Expired messages are silently dropped and are effectively never received. [doc#3]",
+   "prompt_tokens": 994,
+   "completion_tokens": 16,
+   "seconds": 0.908,
+   "passages": [
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#3",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#4",
+    "How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback#3",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#14"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t34",
+   "type": "factoid",
+   "question": "Which statistics does ROS 2 topic statistics compute for each measurement?",
+   "answer": "ROS 2 topic statistics compute the average, maximum, minimum, standard deviation, and sample count for both message age and message period. [doc#1]",
+   "prompt_tokens": 534,
+   "completion_tokens": 32,
+   "seconds": 1.073,
+   "passages": [
+    "Concepts/Intermediate/About-Topic-Statistics#1",
+    "Concepts/Basic/Interfaces-Topics-Services-Actions#4",
+    "Concepts/Intermediate/About-Topic-Statistics#5",
+    "Concepts/Intermediate/About-Topic-Statistics#0"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t35",
+   "type": "command",
+   "question": "Which setup file do you source in each new shell for a binary install of ROS 2 Jazzy using bash?",
+   "answer": "You source the setup file with this command:\n$ source /opt/ros/jazzy/setup.bash\n[doc#3]",
+   "prompt_tokens": 823,
+   "completion_tokens": 26,
+   "seconds": 1.067,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment#4",
+    "Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment#5",
+    "Tutorials/Beginner-Client-Libraries/Creating-Your-First-ROS2-Package#9",
+    "Tutorials/Beginner-CLI-Tools/Launching-Multiple-Nodes/Launching-Multiple-Nodes#3"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t36",
+   "type": "reasoning",
+   "question": "A workspace has rmw_cyclonedds_cpp and rmw_connextdds installed but not Fast DDS. Which RMW implementation is the default?",
+   "answer": "The default RMW implementation is rmw_connextdds. [doc#3]",
+   "prompt_tokens": 1041,
+   "completion_tokens": 17,
+   "seconds": 0.966,
+   "passages": [
+    "Concepts/Intermediate/About-Different-Middleware-Vendors#6",
+    "Concepts/Intermediate/About-Different-Middleware-Vendors#3",
+    "How-To-Guides/Working-with-multiple-RMW-implementations#4",
+    "How-To-Guides/Working-with-multiple-RMW-implementations#7"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t37",
+   "type": "unanswerable",
+   "question": "What is the maximum CAN FD payload supported by the ros2_control CAN driver in Jazzy?",
+   "answer": "The documentation does not cover it.",
+   "prompt_tokens": 502,
+   "completion_tokens": 7,
+   "seconds": 0.407,
+   "passages": [
+    "Concepts/Intermediate/About-Domain-ID#8",
+    "Releases/Release-Jazzy-Jalisco#41",
+    "Releases/Release-Jazzy-Jalisco#0",
+    "Releases/Release-Jazzy-Jalisco#23"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t38",
+   "type": "unanswerable",
+   "question": "What does the ros2 topic rewind command do?",
+   "answer": "The documentation does not cover the `ros2 topic rewind` command.",
+   "prompt_tokens": 1089,
+   "completion_tokens": 14,
+   "seconds": 0.889,
+   "passages": [
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#5",
+    "Tutorials/Intermediate/RViz/RViz-Custom-Panel/RViz-Custom-Panel#12",
+    "Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data#6",
+    "Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics#7"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t39",
+   "type": "unanswerable",
+   "question": "Which ROS 2 QoS policy called Priority Boost controls executor thread priorities?",
+   "answer": "The documentation does not cover the Priority Boost QoS policy.",
+   "prompt_tokens": 1101,
+   "completion_tokens": 12,
+   "seconds": 0.873,
+   "passages": [
+    "How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback#3",
+    "Concepts/Intermediate/About-Quality-of-Service-Settings#1",
+    "How-To-Guides/Overriding-QoS-Policies-For-Recording-And-Playback#2",
+    "Concepts/Intermediate/About-Executors#2"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t40",
+   "type": "unanswerable",
+   "question": "What is the release date of the ROS 2 distribution Orbital Otter?",
+   "answer": "The documentation does not cover it.",
+   "prompt_tokens": 633,
+   "completion_tokens": 7,
+   "seconds": 0.492,
+   "passages": [
+    "Releases#4",
+    "Releases/Release-Process#1",
+    "The-ROS2-Project/Release-Schedule#3",
+    "Releases/Release-Process#10"
+   ],
+   "correct": true
+  }
+ ],
+ "agent": [
+  {
+   "id": "t01",
+   "type": "factoid",
+   "question": "What is the highest domain ID that can possibly be assigned in ROS 2?",
+   "answer": "The documentation does not cover the highest domain ID that can possibly be assigned in ROS 2.",
+   "prompt_tokens": 961,
+   "completion_tokens": 19,
+   "seconds": 0.954,
+   "n_steps": 1,
+   "stopped": "answer",
+   "tools_called": [],
+   "correct": false
+  },
+  {
+   "id": "t02",
+   "type": "command",
+   "question": "Which command records the data published on a topic into a bag file?",
+   "answer": "The command to record the data published on a topic into a bag file is:\n\n```bash\n$ ros2 bag record <topic_name>\n```\n\nFor example, to record the data published on the `/turtle1/cmd_vel` topic, you would run:\n\n```bash\n$ ros2 bag record /turtle1/cmd_vel\n```",
+   "prompt_tokens": 3093,
+   "completion_tokens": 97,
+   "seconds": 3.19,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t03",
+   "type": "factoid",
+   "question": "What is the default logger severity level in ROS 2?",
+   "answer": "The default logger severity level in ROS 2 is **Info**. Log messages of this level and more severe (such as Warn, Error, and Fatal) will be processed by the logger. [doc#3]",
+   "prompt_tokens": 2821,
+   "completion_tokens": 72,
+   "seconds": 2.427,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t04",
+   "type": "command",
+   "question": "Which command prints details about a recorded bag, such as its duration and message count?",
+   "answer": "The command `ros2 bag info <bag_file_name>` prints details about a recorded bag, such as its duration and message count. For example, running this command on a subset bag file will return information including the duration, start and end times, and the number of messages. [doc#8]",
+   "prompt_tokens": 2531,
+   "completion_tokens": 88,
+   "seconds": 2.68,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t05",
+   "type": "factoid",
+   "question": "Which QoS reliability setting guarantees that samples are delivered, possibly retrying multiple times?",
+   "answer": "The QoS reliability setting that guarantees samples are delivered, possibly retrying multiple times, is \"reliable\". This setting ensures that messages are not lost even if the network conditions are poor, though it may introduce some latency. [Concepts/Intermediate/About-Quality-of-Service-Settings#6]",
+   "prompt_tokens": 2803,
+   "completion_tokens": 89,
+   "seconds": 2.87,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t06",
+   "type": "factoid",
+   "question": "What history, queue depth, reliability and durability do ROS 2 publishers and subscriptions use by default?",
+   "answer": "By default, ROS 2 publishers and subscriptions use the following settings:\n- **History**: \"keep last\" with a queue size of 10.\n- **Reliability**: \"reliable\".\n- **Durability**: \"volatile\".\n- **Liveliness**: \"system default\".\n\nThese settings are designed to provide a similar network behavior to ROS 1, making the transition easier.",
+   "prompt_tokens": 2857,
+   "completion_tokens": 110,
+   "seconds": 3.457,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t07",
+   "type": "reasoning",
+   "question": "Can a subscription that requests reliable reliability receive messages from a best effort publisher?",
+   "answer": "Based on the documentation, a subscription that requests reliable reliability cannot receive messages from a best effort publisher. The compatibility table shows that \"Reliable | Best effort\" is not compatible. [doc#9]",
+   "prompt_tokens": 2856,
+   "completion_tokens": 71,
+   "seconds": 2.451,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t08",
+   "type": "factoid",
+   "question": "Which predefined QoS profile uses best effort reliability and a smaller queue size?",
+   "answer": "The predefined QoS profile that uses best effort reliability and a smaller queue size is the sensor data profile. [Concepts/Intermediate/About-Quality-of-Service-Settings#7]",
+   "prompt_tokens": 2825,
+   "completion_tokens": 73,
+   "seconds": 2.446,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t09",
+   "type": "factoid",
+   "question": "Which rclcpp executor scans the node's subscriptions, timers and services only once, when the node is added?",
+   "answer": "The Static Single-Threaded Executor scans the node's subscriptions, timers, and services only once when the node is added. This executor is optimized for nodes that create all subscriptions, timers, etc. during initialization. [Concepts/Intermediate/About-Executors#4]",
+   "prompt_tokens": 2834,
+   "completion_tokens": 87,
+   "seconds": 2.841,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t10",
+   "type": "factoid",
+   "question": "What are the two types of callback groups in ROS 2?",
+   "answer": "The two types of callback groups in ROS 2 are:\n\n1. **Mutually Exclusive Callback Group**: Callbacks in this group are not executed in parallel, making it behave as if the callbacks were executed by a SingleThreadedExecutor.\n2. **Reentrant Callback Group**: Callbacks in this group can be executed in parallel without restrictions, allowing the executor to schedule and execute the group’s callbacks in any way it sees fit.\n\nThese callback groups control the execution of callbacks in different ways when running a node in a Multi-Threaded Executor. [doc#2] [doc#3]",
+   "prompt_tokens": 2836,
+   "completion_tokens": 146,
+   "seconds": 4.382,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t11",
+   "type": "command",
+   "question": "Which command-line argument sets the log level of a node when you start it with ros2 run?",
+   "answer": "The log level of a node when started with `ros2 run` can be set using the `--log-level` argument. For example, you can set the log level to `DEBUG` for a specific node with the command:\n\n```bash\nros2 run demo_nodes_cpp talker --ros-args --log-level talker:=DEBUG\n```\n\nThis sets the log level for the `talker` node to `DEBUG`.",
+   "prompt_tokens": 2684,
+   "completion_tokens": 117,
+   "seconds": 3.519,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t12",
+   "type": "factoid",
+   "question": "Which environment variable limits how far ROS 2 discovery reaches, for example to localhost only?",
+   "answer": "The environment variable that limits how far ROS 2 discovery reaches is `ROS_AUTOMATIC_DISCOVERY_RANGE`. By setting this variable, you can restrict the discovery range to, for example, only localhost. [doc#Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment#8]",
+   "prompt_tokens": 2657,
+   "completion_tokens": 92,
+   "seconds": 2.858,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t13",
+   "type": "command",
+   "question": "Which rosdep command installs the dependencies of all packages in src, ignoring packages that are already in the workspace?",
+   "answer": "The command to install the dependencies of all packages in the `src` directory, ignoring packages that are already in the workspace, is:\n\n```bash\nrosdep install --from-paths src -y --ignore-src\n```\n\n[doc#Tutorials/Intermediate/Rosdep#14]",
+   "prompt_tokens": 2967,
+   "completion_tokens": 88,
+   "seconds": 2.919,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t14",
+   "type": "command",
+   "question": "How do you build only the package my_package with colcon?",
+   "answer": "To build only the `my_package` with `colcon`, you can use the `--packages-select` argument followed by the package name:\n\n```bash\ncolcon build --packages-select my_package\n```",
+   "prompt_tokens": 2852,
+   "completion_tokens": 71,
+   "seconds": 2.403,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t15",
+   "type": "command",
+   "question": "Which command creates a new Python package that uses the ament_python build type?",
+   "answer": "To create a new Python package that uses the `ament_python` build type, you can use the command:\n\n```bash\nros2 pkg create --build-type ament_python --license Apache-2.0 <package_name>\n```\n\nReplace `<package_name>` with the desired name for your package. [How-To-Guides/Ament-CMake-Python-Documentation#1]",
+   "prompt_tokens": 2706,
+   "completion_tokens": 106,
+   "seconds": 3.229,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t16",
+   "type": "command",
+   "question": "How do you send an action goal from the command line and also see its feedback?",
+   "answer": "To send an action goal from the command line and see its feedback, you can use the following command:\n\n```sh\n$ ros2 action send_goal /turtle1/rotate_absolute turtlesim/action/RotateAbsolute \\\"{theta: -1.57}\\\" --feedback\n```\n\nThis command sends a goal to rotate the turtle by a specified angle and provides feedback during the execution.",
+   "prompt_tokens": 3027,
+   "completion_tokens": 106,
+   "seconds": 3.46,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t17",
+   "type": "command",
+   "question": "Which command finds all services of a given type, such as std_srvs/srv/Empty?",
+   "answer": "The command to find all services of a given type, such as `std_srvs/srv/Empty`, is:\n\n```bash\nros2 service find std_srvs/srv/Empty\n```",
+   "prompt_tokens": 2541,
+   "completion_tokens": 71,
+   "seconds": 2.235,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t18",
+   "type": "command",
+   "question": "Which command shows how many publishers and subscribers a topic has?",
+   "answer": "The documentation does not provide a specific command to show how many publishers and subscribers a topic has. However, you can use the `ros2 topic list` command to see all topics and then use `ros2 topic info <topic_name>` to get information about a specific topic, including its publishers and subscribers. For a more detailed introspection, you might need to use tools like `rqt_graph` or write a custom script.",
+   "prompt_tokens": 2666,
+   "completion_tokens": 114,
+   "seconds": 3.399,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t19",
+   "type": "command",
+   "question": "How do you give the turtlesim node a different name, such as my_turtle, when you start it?",
+   "answer": "To give the turtlesim node a different name, such as `my_turtle`, you can use the `--remap __node:=my_turtle` option when starting the node. Here is the command you should use:\n\n```bash\nros2 run turtlesim turtlesim_node --ros-args --remap __node:=my_turtle\n```\n\nThis will start the turtlesim node with the name `my_turtle`.",
+   "prompt_tokens": 2792,
+   "completion_tokens": 117,
+   "seconds": 3.592,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t20",
+   "type": "command",
+   "question": "Which command loads a component into a running component container?",
+   "answer": "The command to load a component into a running component container is `ros2 component load`. For example, to load a talker component, you would use:\n\n```sh\n$ ros2 component load /ComponentManager composition composition::Talker\n```\n\nThis command loads the specified component into the container and prints the unique ID of the loaded component.",
+   "prompt_tokens": 2846,
+   "completion_tokens": 98,
+   "seconds": 3.15,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t21",
+   "type": "command",
+   "question": "Which executable from rclcpp_components starts a generic component container?",
+   "answer": "The executable from `rclcpp_components` that starts a generic component container is `component_container`. It uses a single `SingleThreadedExecutor` to execute all components. You can start it with the command:\n\n```bash\nros2 run rclcpp_components component_container\n```",
+   "prompt_tokens": 2769,
+   "completion_tokens": 89,
+   "seconds": 2.847,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t22",
+   "type": "command",
+   "question": "How do you print the transform between two frames from the command line with tf2?",
+   "answer": "To print the transform between two frames from the command line using `tf2`, you can use the `static_transform_publisher` tool. For example, to publish a static transform from frame `world` to frame `mystaticturtle` with a 1 meter offset in the z-axis and no rotation, you can use the following command:\n\n```bash\nros2 run tf2_ros static_transform_publisher --x 0 --y 0 --z 1 --frame-id world --child-frame-id mystaticturtle\n```\n\nThis command publishes the transform directly. If you want to look up an existing transform, you would typically use a node that subscribes to the `tf` topic and queries the transform using the `tf_buffer_` API. However, for command-line usage, `static_transform_publisher` is the tool to use. [doc#Releases/Release-Humble-Hawksbill#59]",
+   "prompt_tokens": 2984,
+   "completion_tokens": 216,
+   "seconds": 6.349,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": false
+  },
+  {
+   "id": "t23",
+   "type": "factoid",
+   "question": "Which unit quaternion represents no rotation about the x, y and z axes?",
+   "answer": "The unit quaternion that represents no rotation about the x, y, and z axes is \\((0, 0, 0, 1)\\). This can be confirmed from the documentation [Tutorials/Intermediate/Tf2/Quaternion-Fundamentals#4].",
+   "prompt_tokens": 2788,
+   "completion_tokens": 128,
+   "seconds": 3.847,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t24",
+   "type": "command",
+   "question": "Which macro registers a plugin class with pluginlib?",
+   "answer": "The macro used to register a plugin class with pluginlib is `PLUGINLIB_EXPORT_CLASS`. This macro should be called in the library code to ensure that the plugin is correctly registered and can be loaded by pluginlib. [doc#2]",
+   "prompt_tokens": 2763,
+   "completion_tokens": 78,
+   "seconds": 2.566,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t25",
+   "type": "command",
+   "question": "After colcon test, which command prints the test results?",
+   "answer": "To print the test results after running `colcon test`, you can use the `colcon test-result` command. For example:\n\n```bash\n$ colcon test-result --all\n```\n\nThis will show you the results of all tests. For more detailed information about which test cases failed, you can use the `--verbose` flag:\n\n```bash\n$ colcon test-result --all --verbose\n```",
+   "prompt_tokens": 2490,
+   "completion_tokens": 112,
+   "seconds": 3.303,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t26",
+   "type": "command",
+   "question": "How can you start a ROS 2 node under gdb with ros2 run to get a backtrace?",
+   "answer": "To start a ROS 2 node under gdb using `ros2 run`, you can use the `--prefix` option to set up a GDB session before launching the node. The command would look like this:\n\n```bash\nros2 run --prefix 'gdb -ex run --args' <pkg> <node> --all-other-launch-arguments\n```\n\nThis allows you to use the same `ros2 run` syntax you are used to, without having to worry about some of the GDB details. [doc#9]",
+   "prompt_tokens": 2896,
+   "completion_tokens": 141,
+   "seconds": 4.278,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t27",
+   "type": "factoid",
+   "question": "Which kernel parameter does the DDS tuning guide raise to increase the maximum socket receive buffer size?",
+   "answer": "The DDS tuning guide raises the kernel parameter `rmem_max` to increase the maximum socket receive buffer size. This can be done by running:\n```bash\n$ sudo sysctl -w net.core.rmem_max=2147483647\n```\nOr permanently by editing the `/etc/sysctl.d/10-cyclone-max.conf` file to contain:\n```plaintext\nnet.core.rmem_max=2147483647\n```",
+   "prompt_tokens": 2948,
+   "completion_tokens": 134,
+   "seconds": 4.112,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t28",
+   "type": "factoid",
+   "question": "Which environment variable is the master on/off switch for ROS 2 security features?",
+   "answer": "The master on/off switch for ROS 2 security features is the environment variable `ROS_SECURITY_ENABLE`. Setting this variable to `true` enables ROS 2 security features. [doc#8]",
+   "prompt_tokens": 2740,
+   "completion_tokens": 73,
+   "seconds": 2.405,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t29",
+   "type": "factoid",
+   "question": "Which Ubuntu version is a Tier 1 platform for ROS 2 Jazzy?",
+   "answer": "The Tier 1 platform for ROS 2 Jazzy on Ubuntu is version 24.04 (Noble). It supports both amd64 and arm64 architectures. [doc#3]",
+   "prompt_tokens": 3055,
+   "completion_tokens": 78,
+   "seconds": 2.736,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t30",
+   "type": "factoid",
+   "question": "On which day of the year are new ROS 2 distributions released?",
+   "answer": "New ROS 2 distributions are released on May 23rd of each year. For example, ROS 2 Dashing Diademata was released on May 31, 2019, and ROS 2 Foxy Fitzroy on June 5, 2020. However, the exact date seems to vary slightly. The most consistent release date is May 23rd. [doc#1]",
+   "prompt_tokens": 2744,
+   "completion_tokens": 118,
+   "seconds": 3.512,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "ros2_distro_info"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t31",
+   "type": "factoid",
+   "question": "When does ROS 2 Humble Hawksbill reach end of life?",
+   "answer": "ROS 2 Humble Hawksbill reaches end of life in May 2027.",
+   "prompt_tokens": 1999,
+   "completion_tokens": 51,
+   "seconds": 1.39,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "ros2_distro_info"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t32",
+   "type": "factoid",
+   "question": "For how long after its release is a ROS 2 LTS distribution supported, according to the release schedule?",
+   "answer": "The ROS 2 LTS distribution \"Lyrical Luth\" is supported for 4 years after its release, until May 2031.",
+   "prompt_tokens": 2759,
+   "completion_tokens": 62,
+   "seconds": 2.054,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "ros2_distro_info"
+   ],
+   "correct": false
+  },
+  {
+   "id": "t33",
+   "type": "factoid",
+   "question": "What happens to a message that is older than the QoS lifespan duration?",
+   "answer": "According to the documentation, a message that is older than the QoS lifespan duration will be considered stale or expired and will be silently dropped, meaning it will not be received. [doc#3]",
+   "prompt_tokens": 2875,
+   "completion_tokens": 67,
+   "seconds": 2.343,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t34",
+   "type": "factoid",
+   "question": "Which statistics does ROS 2 topic statistics compute for each measurement?",
+   "answer": "ROS 2 topic statistics compute the following for each measurement: the average, maximum, minimum, standard deviation, and sample count. These statistics are calculated in a moving window for the received message age and received message period. [doc#1]",
+   "prompt_tokens": 2475,
+   "completion_tokens": 78,
+   "seconds": 2.424,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t35",
+   "type": "command",
+   "question": "Which setup file do you source in each new shell for a binary install of ROS 2 Jazzy using bash?",
+   "answer": "You source the file `/opt/ros/jazzy/setup.bash` in each new shell for a binary install of ROS 2 Jazzy using bash. Replace `setup.bash` with your shell's specific file if you are not using bash. For example:\n\n```bash\nsource /opt/ros/jazzy/setup.bash\n```\n\nThis command provides access to the ROS 2 commands in your new shell.",
+   "prompt_tokens": 2832,
+   "completion_tokens": 117,
+   "seconds": 3.604,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t36",
+   "type": "reasoning",
+   "question": "A workspace has rmw_cyclonedds_cpp and rmw_connextdds installed but not Fast DDS. Which RMW implementation is the default?",
+   "answer": "Given that the workspace has `rmw_cyclonedds_cpp` and `rmw_connextdds` installed but not Fast DDS, the default RMW implementation will be `rmw_connextdds` as it comes alphabetically before `rmw_cyclonedds_cpp`. [Concepts/Intermediate/About-Different-Middleware-Vendors#6]",
+   "prompt_tokens": 2561,
+   "completion_tokens": 101,
+   "seconds": 3.035,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t37",
+   "type": "unanswerable",
+   "question": "What is the maximum CAN FD payload supported by the ros2_control CAN driver in Jazzy?",
+   "answer": "The provided passages do not contain information about the maximum CAN FD payload supported by the ros2_control CAN driver in Jazzy. The documentation does not cover this specific detail.",
+   "prompt_tokens": 2734,
+   "completion_tokens": 65,
+   "seconds": 2.198,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t38",
+   "type": "unanswerable",
+   "question": "What does the ros2 topic rewind command do?",
+   "answer": "The `ros2 topic rewind` command is not documented in the provided passages. It appears that the command might be used to rewind or replay recorded topic data from a bag file, but this is not explicitly stated. For precise information, you may want to check the official ROS 2 documentation or the specific package documentation where this command is implemented.",
+   "prompt_tokens": 3065,
+   "completion_tokens": 97,
+   "seconds": 3.219,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": true
+  },
+  {
+   "id": "t39",
+   "type": "unanswerable",
+   "question": "Which ROS 2 QoS policy called Priority Boost controls executor thread priorities?",
+   "answer": "The ROS 2 QoS policy called Priority Boost does not directly control executor thread priorities. The Priority Boost policy is related to the `rclcpp::Executor` and can be used to give higher priority to certain threads, but it is not a QoS policy. QoS policies such as `reliability`, `durability`, and `liveliness` are used to control the quality of service for communication between nodes. If you are looking for a way to control thread priorities in ROS 2, you might need to look into the `rclcpp::Executor` API or other threading mechanisms provided by the ROS 2 ecosystem.",
+   "prompt_tokens": 2889,
+   "completion_tokens": 159,
+   "seconds": 4.759,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "search_docs"
+   ],
+   "correct": false
+  },
+  {
+   "id": "t40",
+   "type": "unanswerable",
+   "question": "What is the release date of the ROS 2 distribution Orbital Otter?",
+   "answer": "The ROS 2 distribution Orbital Otter is not recognized. Known distributions include Lyrical Luth, Kilted Kaiju, Jazzy Jalisco, and others.",
+   "prompt_tokens": 2064,
+   "completion_tokens": 68,
+   "seconds": 1.849,
+   "n_steps": 2,
+   "stopped": "answer",
+   "tools_called": [
+    "ros2_distro_info"
+   ],
+   "correct": false
+  }
+ ]
+}

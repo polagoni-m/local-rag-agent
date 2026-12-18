@@ -73,7 +73,10 @@ pip install -e ".[dev]"                     # enough for the unit tests and BM25
 
 # Local inference: llama-cpp-python built with CUDA. If the CUDA toolkit lacks cuBLAS,
 # the pip wheel nvidia-cublas (matching the toolkit's major version) provides it;
-# llm.py preloads it from site-packages at runtime.
+# llm.py preloads it from site-packages at runtime. If CMake then reports that the target
+# CUDA::cublas was not found, also pass -DCUDA_cublas_LIBRARY=<wheel>/lib/libcublas.so and
+# -DCUDA_cublasLt_LIBRARY=<wheel>/lib/libcublasLt.so in CMAKE_ARGS and put <wheel>/include
+# on CPATH, where <wheel> is the nvidia/cu13 folder in site-packages.
 CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=89" pip install "llama-cpp-python==0.3.38"
 
 bash scripts/download_models.sh             # ~4.6 GB into ~/data/rag/models
@@ -234,18 +237,30 @@ non-existent `ros2 topic rewind` command.
 
 **Grader check.** The 30 randomly sampled answers agreed 30/30 with the manual labels, but the
 full failure review above found two rubric false negatives outside the sample (t40, k13). So
-the keyword rubric slightly under-counts correct answers; it did not over-count in any case
-reviewed.
+the keyword rubric slightly under-counts correct answers; it did not clearly over-count in any
+case reviewed (one borderline abstention is described under Limitations).
 
-**Changes made after the test run (not reflected in the numbers).** `ros2_distro_info` now
-accepts `kilted_kaiju`, `Kilted-Kaiju`, etc. The test split was not re-run.
+**Changes made after the test run, and a re-run at the current code.** `ros2_distro_info` now
+accepts `kilted_kaiju`, `Kilted-Kaiju`, etc. The tables above are the frozen test run (code
+41b4358, answers re-scored with the rubric fix). The whole test evaluation was later re-run at
+commit f7458d5, which includes the name fix, with a separately built llama-cpp-python on the
+same laptop (`results/rerun_head/`). The embedding matrix, all retrieval ranks and all 120 QA
+answers were byte-identical to the frozen run. Tool use went from 21/24 to 22/24 tasks
+completed, because k18 now gets the Kilted Kaiju row; decode was 38.9 tokens/s. The fix was
+made after seeing k18 fail on the test split, so 21/24 stays the reported number.
 
 ## Limitations
 
 * Small, self-written evaluation sets (36 retrieval, 40 QA, 24 tool tasks) with wide
   intervals. The questions were written by the same person who built the system, and many
   reuse the documentation's wording, which favours BM25.
-* Keyword rubric with known false negatives (above); no LLM-as-judge was used.
+* Keyword rubric with known false negatives (above); no LLM-as-judge was used. The 30-answer
+  grader sample held only 2 answers that the rubric marked wrong, so the kappa of 1.0 rests on
+  few negatives. A later check of 10 answers outside the sample agreed on 8 and found 2
+  borderline cases: the agent's t38 answer says `ros2 topic rewind` is not documented but then
+  guesses what it might do (counted as a correct abstention), and a closed-book t23 answer
+  gives the identity quaternion as (1, 0, 0, 0), right in w-first order but not in ROS's
+  x, y, z, w order (counted wrong). Some keyword groups are loose; t07 accepts the word "no".
 * One model, one quantisation, one run. Greedy decoding with a fixed seed is repeatable on this
   machine, but llama.cpp GPU kernels are not guaranteed bit-identical across GPUs or builds.
 * No reranker (a cross-encoder was optional and was not built).

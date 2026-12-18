@@ -102,3 +102,23 @@ def test_readme_rescore_note_matches_files(results):
     m = re.search(r"RAG (\d+) -> (\d+),\s+agent (\d+) -> (\d+)", readme)
     assert m is not None
     assert tuple(map(int, m.groups())) == (v1["rag"], qa["rag"]["n_correct"], v1["agent"], qa["agent"]["n_correct"])
+
+
+def test_readme_rerun_note_matches_rerun_files(results):
+    """The re-run at the current code must be committed and quoted correctly next to the frozen run."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    rerun = json.loads((RES / "rerun_head" / "results.json").read_text(encoding="utf-8"))
+    frozen_items = json.loads((RES / "qa_test_items.json").read_text(encoding="utf-8"))
+    rerun_items = json.loads((RES / "rerun_head" / "qa_test_items.json").read_text(encoding="utf-8"))
+    for mode, rows in frozen_items.items():
+        assert [r["answer"] for r in rows] == [r["answer"] for r in rerun_items[mode]]
+    for name in ("bm25", "dense", "hybrid"):
+        for mode in ("strict", "lenient"):
+            assert rerun["retrieval"]["test"]["systems"][name][mode] == results["retrieval"]["test"]["systems"][name][mode]
+    para = re.sub(r"\s+", " ", readme[readme.index("a re-run at the current code."):])
+    m = re.search(r"re-run at commit (\w+).*?from (\d+)/(\d+) to (\d+)/(\d+) tasks", para)
+    assert m is not None
+    assert m.group(1) == rerun["meta"]["code_commit"]
+    frozen, new = results["tools"]["test"]["summary"], rerun["tools"]["test"]["summary"]
+    assert tuple(map(int, m.groups()[1:])) == (frozen["n_completed"], frozen["n_tasks"], new["n_completed"], new["n_tasks"])
+    assert f"{rerun['performance']['bench']['decode_tokens_per_s_median']:.1f} tokens/s" in para
