@@ -1,0 +1,30 @@
+{"mode": "agent", "id": "t10", "manual_correct": true, "note": "names both groups"}
+{"mode": "agent", "id": "t14", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t06", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t34", "manual_correct": true, "note": ""}
+{"mode": "agent", "id": "t26", "manual_correct": true, "note": ""}
+{"mode": "agent", "id": "t23", "manual_correct": true, "note": ""}
+{"mode": "agent", "id": "t12", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t39", "manual_correct": true, "note": "correctly says the docs do not cover it"}
+{"mode": "agent", "id": "t22", "manual_correct": false, "note": "recommends static_transform_publisher, which publishes a transform; tf2_echo is the tool that prints one"}
+{"mode": "agent", "id": "t06", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t28", "manual_correct": true, "note": ""}
+{"mode": "agent", "id": "t25", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t18", "manual_correct": false, "note": "says no command exists; ros2 topic info is the answer (the passage was ranked 6th, outside the top 4)"}
+{"mode": "rag", "id": "t37", "manual_correct": true, "note": "correct abstention"}
+{"mode": "agent", "id": "t28", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t13", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t33", "manual_correct": true, "note": ""}
+{"mode": "agent", "id": "t19", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t35", "manual_correct": true, "note": ""}
+{"mode": "agent", "id": "t31", "manual_correct": true, "note": "answered from the ros2_distro_info table"}
+{"mode": "agent", "id": "t34", "manual_correct": true, "note": ""}
+{"mode": "agent", "id": "t33", "manual_correct": true, "note": ""}
+{"mode": "agent", "id": "t18", "manual_correct": true, "note": "hedges ('docs do not provide a specific command') but then gives ros2 topic info, which is right"}
+{"mode": "rag", "id": "t10", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t20", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t07", "manual_correct": true, "note": ""}
+{"mode": "agent", "id": "t07", "manual_correct": true, "note": "conclusion right, but it misquotes the table row as 'Reliable | Best effort' (that row is compatible)"}
+{"mode": "rag", "id": "t05", "manual_correct": true, "note": ""}
+{"mode": "agent", "id": "t04", "manual_correct": true, "note": ""}
+{"mode": "rag", "id": "t22", "manual_correct": true, "note": ""}

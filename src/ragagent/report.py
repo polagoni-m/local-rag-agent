@@ -77,10 +77,11 @@ def perf_table(res: dict) -> str:
         "**Throughput on this machine**", "",
         "| measurement | value |", "|---|---|",
         f"| GPU | {p['gpu']} |",
-        f"| model load time | {p['llm_load_seconds']:.1f} s |",
+        f"| model load time (warm, GGUF files in the OS page cache) | {p['llm_load_seconds']:.1f} s |",
         f"| decode speed (median of {p['bench']['runs']}) | {p['bench']['decode_tokens_per_s_median']:.1f} tokens/s |",
         f"| prompt processing (median of {p['bench']['runs']}) | {p['bench']['prefill_tokens_per_s_median']:.0f} tokens/s |",
         f"| corpus embedding (CPU, {p['embedding']['n_chunks']} chunks) | {p['embedding']['chunks_per_second']:.1f} chunks/s |",
+        "| retrieval latency | per-query median in the retrieval table; dense and hybrid include embedding the query on the CPU |",
     ])
 
 
@@ -99,6 +100,8 @@ def render_summary(res: dict) -> str:
         f"* Corpus: {m['corpus']['pages']} pages, {m['corpus']['chunks']} chunks, {m['corpus']['license']}",
         f"* Decoding: temperature {m['decoding']['temperature']}, top_k {m['decoding']['top_k']}, seed {m['decoding']['seed']}",
         f"* Agent: max {m['agent']['max_steps']} tool steps, search_docs k={m['agent']['search_k']}; RAG baseline k={m['agent']['search_k']}",
+        f"* Test run at code commit {m['code_commit']}",
+        "",
         "",
     ]
     dev = []

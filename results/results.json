@@ -358,5 +358,15 @@
   },
   "llama_cpp_python": "0.3.38",
   "python": "3.12.3"
+ },
+ "hand_check": {
+  "n": 30,
+  "n_agree": 30,
+  "agreement": 1.0,
+  "kappa": 1.0,
+  "false_pos": 0,
+  "false_neg": 0,
+  "manual_accuracy": 0.9333,
+  "rubric_accuracy": 0.9333
  }
 }
