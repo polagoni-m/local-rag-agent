@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragagent"
+version = "0.1.0"
+description = "Local retrieval-augmented tool-calling agent over the ROS 2 documentation, with a frozen evaluation set"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Mayank Polagoni" }]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "beautifulsoup4>=4.12",
+  "jsonschema>=4.20",
+  "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+llm = ["llama-cpp-python==0.3.38"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+ragagent = "ragagent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

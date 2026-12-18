@@ -1,0 +1,61 @@
+# Default configuration. Paths starting with "~" are expanded; relative paths are
+# resolved from the repository root. Large files (models, raw HTML, indexes) live
+# under data_dir, outside the repository.
+
+data_dir = "~/data/rag"
+seed = 0
+
+[corpus]
+snapshot = "data/corpus/ros2_jazzy_docs.jsonl.gz"
+manifest = "data/corpus/manifest.json"
+raw_subdir = "raw_html"
+include = [
+  "^Concepts",
+  "^Tutorials/Beginner-CLI-Tools",
+  "^Tutorials/Beginner-Client-Libraries",
+  "^Tutorials/Intermediate",
+  "^How-To-Guides",
+  "^Releases\\.html$",
+  "^Releases/Release-(Humble-Hawksbill|Jazzy-Jalisco|Kilted-Kaiju|Rolling-Ridley)\\.html$",
+  "^Releases/End-of-Life\\.html$",
+  "^Releases/Release-Process\\.html$",
+  "^The-ROS2-Project/(Platform-Support-Tiers|Release-Schedule|Platform-EOL-Policy)\\.html$",
+]
+exclude = ["Complete-Changelog"]
+
+[chunking]
+# words per chunk and overlap between consecutive chunks of the same section
+max_words = 180
+overlap_words = 40
+min_words = 12
+
+[retrieval]
+top_k = 5
+bm25_k1 = 1.2
+bm25_b = 0.75
+# reciprocal-rank-fusion constant and how many candidates each retriever contributes
+rrf_k = 60
+fusion_depth = 50
+# per-retriever weights in RRF (tuned on the dev split only)
+w_bm25 = 1.0
+w_dense = 1.0
+
+[embedding]
+model_file = "models/nomic-embed-text-v1.5.Q8_0.gguf"
+query_prefix = "search_query: "
+doc_prefix = "search_document: "
+n_ctx = 2048
+n_gpu_layers = 0
+batch_size = 32
+
+[llm]
+model_file = "models/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf"
+n_ctx = 8192
+n_gpu_layers = -1
+temperature = 0.0
+top_k = 1
+max_tokens = 384
+
+[agent]
+max_steps = 5
+search_k = 4
