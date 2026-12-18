@@ -56,3 +56,23 @@ def test_hybrid_combines(toy_chunks, hash_embedder):
     assert hits[0].chunk.chunk_id == "Doc/A#0" and len(hits) == 2
     with pytest.raises(ValueError):
         HybridRetriever([BM25Index(toy_chunks)], weights=[1.0, 2.0])
+
+
+class _FixedRetriever:
+    def __init__(self, hits):
+        self.hits = hits
+
+    def search(self, query, k):
+        return self.hits[:k]
+
+
+def test_hybrid_fuses_every_retriever():
+    c = [make_chunk(i, f"t{i}") for i in range(3)]
+    sparse = _FixedRetriever([Hit(c[0], 5.0, 1)])
+    dense = _FixedRetriever([Hit(c[1], 0.9, 1), Hit(c[2], 0.8, 2)])
+    hits = HybridRetriever([sparse, dense], rrf_k=60, depth=5).search("q", 3)
+    assert [h.chunk.chunk_id for h in hits] == ["Doc/A#0", "Doc/A#1", "Doc/A#2"]
+    assert [h.score for h in hits] == pytest.approx([1 / 61, 1 / 61, 1 / 62])
+    # the second retriever's weight must count: with the first one muted, its top hit wins
+    muted = HybridRetriever([sparse, dense], weights=[0.0, 1.0], rrf_k=60, depth=5).search("q", 1)
+    assert muted[0].chunk.chunk_id == "Doc/A#1"
