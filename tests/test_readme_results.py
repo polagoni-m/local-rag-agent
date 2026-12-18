@@ -53,12 +53,6 @@ def test_tool_numbers_match_items(results):
     assert s["right_args_rate"] == round(sum(it["right_args"] for it in items) / len(items), 4)
 
 
-def test_hand_check_matches_labels(results):
-    h = results["hand_check"]
-    labels = [json.loads(line) for line in (ROOT / "eval" / "hand_labels.jsonl").read_text().splitlines() if line]
-    assert h["n"] == len(labels)
-
-
 def _wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
     p = k / n
     d = 1 + z * z / n
@@ -68,7 +62,7 @@ def _wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
 
 
 def test_readme_prose_intervals_match_results(results):
-    """The hand-written Wilson-interval paragraph must use the committed counts and correct bounds."""
+    """The Wilson-interval prose paragraph must use the committed counts and correct bounds."""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     qa = results["qa"]["test"]["modes"]
     tools = results["tools"]["test"]["summary"]

@@ -2,7 +2,6 @@ import pytest
 
 from ragagent.grading import (
     chunk_is_relevant,
-    cohens_kappa,
     contains_term,
     first_relevant_rank,
     is_abstention,
@@ -61,12 +60,3 @@ def test_retrieval_metrics():
     m = retrieval_metrics([1, 3, None, 2], ks=(1, 3, 10))
     assert m["recall@1"] == 0.25 and m["recall@3"] == 0.75 and m["recall@10"] == 0.75
     assert m["mrr@10"] == pytest.approx((1 + 1 / 3 + 1 / 2) / 4)
-
-
-def test_kappa():
-    assert cohens_kappa([True, False, True, False], [True, False, True, False]) == 1.0
-    assert cohens_kappa([True, True], [True, True]) == 1.0
-    k = cohens_kappa([True, True, False, False], [True, False, False, True])
-    assert k == pytest.approx(0.0)
-    with pytest.raises(ValueError):
-        cohens_kappa([], [])

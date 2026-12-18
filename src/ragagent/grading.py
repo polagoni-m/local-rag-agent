@@ -79,16 +79,3 @@ def retrieval_metrics(first_ranks: Sequence[int | None], ks: Sequence[int]) -> d
     kmax = max(ks)
     out[f"mrr@{kmax}"] = sum(1.0 / r for r in first_ranks if r is not None and r <= kmax) / n if n else 0.0
     return out
-
-
-def cohens_kappa(a: Sequence[bool], b: Sequence[bool]) -> float:
-    """Cohen's kappa for two binary raters; 1.0 when both raters are constant and identical."""
-    if len(a) != len(b) or not a:
-        raise ValueError("need two equal, non-empty label lists")
-    n = len(a)
-    po = sum(x == y for x, y in zip(a, b, strict=True)) / n
-    pa, pb = sum(a) / n, sum(b) / n
-    pe = pa * pb + (1 - pa) * (1 - pb)
-    if pe == 1.0:
-        return 1.0 if po == 1.0 else 0.0
-    return (po - pe) / (1 - pe)

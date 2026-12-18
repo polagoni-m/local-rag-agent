@@ -6,7 +6,6 @@ import argparse
 import hashlib
 import json
 import platform
-import random
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -16,7 +15,6 @@ from .config import REPO_ROOT, load_config
 
 RESULTS = REPO_ROOT / "results"
 QUESTIONS = REPO_ROOT / "eval" / "questions"
-HAND_LABELS = REPO_ROOT / "eval" / "hand_labels.jsonl"
 
 MODEL_INFO = {
     "llm": {"name": "Qwen2.5-7B-Instruct, GGUF Q4_K_M (official Qwen/Qwen2.5-7B-Instruct-GGUF)",
@@ -297,48 +295,10 @@ def cmd_tune(cfg, args):
     _write_json(RESULTS / "tuning_dev.json", {"split": "dev", "metric": "strict recall@5 / MRR@10", "grid": rows})
 
 
-def cmd_hand_sample(cfg, args):
-    """Write a reproducible random sample of test answers for manual labelling."""
-    items = json.loads((RESULTS / f"qa_{args.split}_items.json").read_text(encoding="utf-8"))
-    pool = [(mode, it) for mode in ("rag", "agent") for it in items[mode]]
-    rng = random.Random(args.seed)
-    sample = rng.sample(pool, args.n)
-    rows = [{"mode": m, "id": it["id"], "question": it["question"], "answer": it["answer"], "auto_correct": it["correct"]}
-            for m, it in sample]
-    _write_jsonl(RESULTS / "hand_check_sample.jsonl", rows)
-    print(f"wrote {len(rows)} rows to results/hand_check_sample.jsonl")
-
-
-def _hand_check(results: dict) -> dict | None:
-    from .grading import cohens_kappa
-
-    if not HAND_LABELS.exists() or not (RESULTS / "hand_check_sample.jsonl").exists():
-        return None
-    labels = {(r["mode"], r["id"]): r for r in map(json.loads, HAND_LABELS.read_text(encoding="utf-8").splitlines()) if r}
-    sample = [json.loads(line) for line in (RESULTS / "hand_check_sample.jsonl").read_text(encoding="utf-8").splitlines() if line]
-    auto, manual = [], []
-    for s in sample:
-        lab = labels.get((s["mode"], s["id"]))
-        if lab is None:
-            raise SystemExit(f"missing hand label for {s['mode']} {s['id']}")
-        auto.append(bool(s["auto_correct"]))
-        manual.append(bool(lab["manual_correct"]))
-    n = len(auto)
-    agree = sum(a == m for a, m in zip(auto, manual, strict=True))
-    return {"n": n, "n_agree": agree, "agreement": round(agree / n, 4), "kappa": round(cohens_kappa(auto, manual), 4),
-            "false_pos": sum(a and not m for a, m in zip(auto, manual, strict=True)),
-            "false_neg": sum(m and not a for a, m in zip(auto, manual, strict=True)),
-            "manual_accuracy": round(sum(manual) / n, 4), "rubric_accuracy": round(sum(auto) / n, 4)}
-
-
 def cmd_report(cfg, args):
     from .report import render_block, render_summary, replace_readme_block
 
     results = _load_results()
-    hc = _hand_check(results)
-    if hc:
-        results["hand_check"] = hc
-        _write_json(RESULTS / "results.json", results)
     (RESULTS / "summary.md").write_text(render_summary(results), encoding="utf-8")
     readme = REPO_ROOT / "README.md"
     readme.write_text(replace_readme_block(readme.read_text(encoding="utf-8"), render_block(results)), encoding="utf-8")
@@ -373,17 +333,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("tune", help="dev-split retrieval grid search")
     rs = sub.add_parser("rescore", help="re-apply the answer rubric to stored answers (no model)")
     rs.add_argument("--split", choices=["dev", "test"], default="test")
-    h = sub.add_parser("hand-sample", help="sample answers for manual grading")
-    h.add_argument("--split", default="test")
-    h.add_argument("-n", type=int, default=30)
-    h.add_argument("--seed", type=int, default=0)
     sub.add_parser("report", help="render results/summary.md and the README results block")
     sub.add_parser("checksums", help="print question-set checksums")
     args = ap.parse_args(argv)
     cfg = load_config(args.config)
     fn = {"fetch-corpus": cmd_fetch_corpus, "verify-corpus": cmd_verify_corpus, "build-snapshot": cmd_build_snapshot,
           "build-distros": cmd_build_distros, "index": cmd_index, "search": cmd_search, "ask": cmd_ask,
-          "eval": cmd_eval, "tune": cmd_tune, "rescore": cmd_rescore, "hand-sample": cmd_hand_sample, "report": cmd_report,
+          "eval": cmd_eval, "tune": cmd_tune, "rescore": cmd_rescore, "report": cmd_report,
           "checksums": cmd_checksums}[args.cmd]
     return fn(cfg, args) or 0
 

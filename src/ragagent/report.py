@@ -59,18 +59,6 @@ def tools_table(res: dict, split: str = "test") -> str:
     return "\n".join(lines)
 
 
-def hand_check_table(res: dict) -> str:
-    h = res.get("hand_check")
-    if not h:
-        return "_Manual check not run._"
-    return "\n".join([
-        f"**Grader check: {h['n']} test answers labelled by hand vs the keyword rubric**", "",
-        "| agreement | Cohen's kappa | rubric said correct, manual said wrong | rubric said wrong, manual said correct |",
-        "|---|---|---|---|",
-        f"| {_frac(h['n_agree'], h['n'])} ({_pct(h['agreement'])}) | {h['kappa']:.2f} | {h['false_pos']} | {h['false_neg']} |",
-    ])
-
-
 def perf_table(res: dict) -> str:
     p = res["performance"]
     return "\n".join([
@@ -86,7 +74,7 @@ def perf_table(res: dict) -> str:
 
 
 def render_block(res: dict) -> str:
-    parts = [retrieval_table(res), qa_table(res), tools_table(res), hand_check_table(res), perf_table(res)]
+    parts = [retrieval_table(res), qa_table(res), tools_table(res), perf_table(res)]
     return "\n\n".join(parts)
 
 

@@ -12,9 +12,8 @@ frozen evaluation set and the failures reported next to the successes.
   `ros2_distro_info`), schema validation before every call, a step limit, and a JSON trace
   of every model turn and tool call.
 * **Evaluation:** retrieval recall@k, answer accuracy (closed-book vs single-shot RAG vs
-  agent), tool-call success, a manual check of the answer grader, and throughput on this
-  machine. All numbers below are generated from `results/results.json`; a unit test fails
-  if this README drifts from that file.
+  agent), tool-call success, and throughput on this machine. All numbers below are generated
+  from `results/results.json`; a unit test fails if this README drifts from that file.
 
 ## Architecture
 
@@ -47,7 +46,7 @@ Code map (`src/ragagent/`):
 | `tools.py` | tool implementations, JSON schemas, registry with schema validation |
 | `agent.py` | Hermes/Qwen-style `<tool_call>` protocol, parsing, loop with step budget, traces |
 | `llm.py` | llama-cpp-python wrappers (chat + embeddings), loaded lazily |
-| `grading.py` | evidence-based relevance, recall@k/MRR, keyword answer rubric, Cohen's kappa |
+| `grading.py` | evidence-based relevance, recall@k/MRR, keyword answer rubric |
 | `evaluate.py`, `report.py`, `cli.py` | evaluation runners, Markdown rendering, `ragagent` CLI |
 
 ## Models and data
@@ -90,7 +89,7 @@ ragagent search "how do I record a bag" --retriever hybrid
 ragagent ask "When does ROS 2 Humble reach end of life, and how many days is that after its release?" --trace
 ragagent ask "Which QoS setting gives latched topics?" --mode rag
 ragagent eval --split test                  # retrieval, throughput, QA (3 modes), tool use
-ragagent hand-sample -n 30 && ragagent report
+ragagent report                             # render results/summary.md and the README tables
 pytest -q                                   # no model needed
 ```
 
@@ -109,9 +108,6 @@ split was run once with the settings committed before that run.
   unanswerable questions the answer must say the documentation does not cover it. Three
   modes share the same model and decoding: closed-book (no retrieval), single-shot RAG
   (hybrid top-4 passages in the prompt) and the agent.
-* **Grader check.** 30 test answers (seeded random sample from the RAG and agent runs) were
-  labelled by hand without looking at the rubric's verdict first; agreement and Cohen's kappa
-  are reported. Labels and notes: `eval/hand_labels.jsonl`.
 * **Tool use** (24 test tasks). Per tool call: valid JSON, schema-valid, executed without a
   tool error. Per task: right tool on the first call, right arguments on some call of the
   expected tool (numeric tolerance, unit aliases, or the expression evaluating to the right
@@ -151,12 +147,6 @@ split was run once with the settings committed before that run.
 | task completed (final answer correct) | 21/24 (87.5%) |
 | tasks answered without any tool call | 0 |
 | tasks that hit the step limit | 0 |
-
-**Grader check: 30 test answers labelled by hand vs the keyword rubric**
-
-| agreement | Cohen's kappa | rubric said correct, manual said wrong | rubric said wrong, manual said correct |
-|---|---|---|---|
-| 30/30 (100.0%) | 1.00 | 0 | 0 |
 
 **Throughput on this machine**
 
@@ -235,10 +225,10 @@ non-existent `ros2 topic rewind` command.
 * k02, k03: the model used `calculator` instead of `convert_units` (counted against "right tool
   on first call"); both answers were correct.
 
-**Grader check.** The 30 randomly sampled answers agreed 30/30 with the manual labels, but the
-full failure review above found two rubric false negatives outside the sample (t40, k13). So
-the keyword rubric slightly under-counts correct answers; it did not clearly over-count in any
-case reviewed (one borderline abstention is described under Limitations).
+**Rubric false negatives.** The failure review above found two correct answers that the
+keyword rubric marked wrong (t40, k13). So the rubric slightly under-counts correct answers;
+it did not clearly over-count in any case reviewed (one borderline abstention is described
+under Limitations).
 
 **Changes made after the test run, and a re-run at the current code.** `ros2_distro_info` now
 accepts `kilted_kaiju`, `Kilted-Kaiju`, etc. The tables above are the frozen test run (code
@@ -254,10 +244,8 @@ made after seeing k18 fail on the test split, so 21/24 stays the reported number
 * Small, self-written evaluation sets (36 retrieval, 40 QA, 24 tool tasks) with wide
   intervals. The questions were written by the same person who built the system, and many
   reuse the documentation's wording, which favours BM25.
-* Keyword rubric with known false negatives (above); no LLM-as-judge was used. The 30-answer
-  grader sample held only 2 answers that the rubric marked wrong, so the kappa of 1.0 rests on
-  few negatives. A later check of 10 answers outside the sample agreed on 8 and found 2
-  borderline cases: the agent's t38 answer says `ros2 topic rewind` is not documented but then
+* Keyword rubric with known false negatives (above); no LLM-as-judge was used. Two borderline
+  cases: the agent's t38 answer says `ros2 topic rewind` is not documented but then
   guesses what it might do (counted as a correct abstention), and a closed-book t23 answer
   gives the identity quaternion as (1, 0, 0, 0), right in w-first order but not in ROS's
   x, y, z, w order (counted wrong). Some keyword groups are loose; t07 accepts the word "no".
