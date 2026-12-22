@@ -258,6 +258,10 @@ made after seeing k18 fail on the test split, so 21/24 stays the reported number
 * The agent is a plain prompt-and-parse loop without grammar-constrained decoding; all 26 test
   tool calls happened to be valid JSON, but nothing enforces it.
 
+## Docs
+
+- [Design notes](docs/DESIGN_NOTES.md): pipeline, key equations, design choices and where each result comes from.
+
 ## Licence
 
 Code: MIT, see `LICENSE`. Corpus text: ROS 2 documentation, Open Robotics and contributors,
