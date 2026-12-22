@@ -1,5 +1,9 @@
 # local-rag-agent
 
+![Replay of logged agent tool calls and answers](docs/media/demo.gif)
+
+*Replay of logged agent runs: the local model's JSON tool calls (unit conversion, distro table, calculator, document search), the tool responses and the final answers (formatted from committed `results/traces/agent_tools_test.jsonl` and `agent_qa_test.jsonl`; no model was run for this clip)*
+
 A retrieval-augmented, tool-calling LLM agent that runs entirely on a laptop GPU, with a
 frozen evaluation set and the failures reported next to the successes.
 
