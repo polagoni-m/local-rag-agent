@@ -208,8 +208,8 @@ an answer.
 * t40 ("Orbital Otter" release date): the agent answered "is not recognized", which a person
   would accept as an abstention, but the rubric's abstention phrases do not include it. This
   is a grader false negative; the frozen rubric was not changed after seeing it.
-* The agent beat single-shot RAG on t31 by using the distribution table, but lost on t01,
-  t22, t32 and t39. On documentation questions, one retrieval pass with the full question
+* The agent beat single-shot RAG on t31 by using the distribution table and on t18 by naming
+  `ros2 topic info`, but lost on t01, t22, t32 and t39, and on t40 under the rubric. On documentation questions, one retrieval pass with the full question
   was more reliable than letting the model write its own (shorter) search queries.
 
 **Closed-book (29 of 40 wrong).** Without retrieval the same model got 11 right, mostly
@@ -231,7 +231,7 @@ non-existent `ros2 topic rewind` command.
 
 **Rubric false negatives.** The failure review above found two correct answers that the
 keyword rubric marked wrong (t40, k13). So the rubric slightly under-counts correct answers;
-it did not clearly over-count in any case reviewed (one borderline abstention is described
+it did not clearly over-count in any case reviewed (the borderline cases are described
 under Limitations).
 
 **Changes made after the test run, and a re-run at the current code.** `ros2_distro_info` now
@@ -248,14 +248,18 @@ made after seeing k18 fail on the test split, so 21/24 stays the reported number
 * Small, self-written evaluation sets (36 retrieval, 40 QA, 24 tool tasks) with wide
   intervals. The questions were written by the same person who built the system, and many
   reuse the documentation's wording, which favours BM25.
-* Keyword rubric with known false negatives (above); no LLM-as-judge was used. Two borderline
-  cases: the agent's t38 answer says `ros2 topic rewind` is not documented but then
+* Keyword rubric with known false negatives (above); no LLM-as-judge was used. Three borderline
+  cases: the agent's t18 answer says the documentation gives no specific command and then
+  names the right one, `ros2 topic info` (counted as correct), the agent's t38 answer says `ros2 topic rewind` is not documented but then
   guesses what it might do (counted as a correct abstention), and a closed-book t23 answer
   gives the identity quaternion as (1, 0, 0, 0), right in w-first order but not in ROS's
   x, y, z, w order (counted wrong). Some keyword groups are loose; t07 accepts the word "no".
 * One model, one quantisation, one run. Greedy decoding with a fixed seed is repeatable on this
   machine, but llama.cpp GPU kernels are not guaranteed bit-identical across GPUs or builds.
 * No reranker (a cross-encoder was optional and was not built).
+* Each tool result reaches the model as at most 4,000 characters of JSON, so the last passage of a
+  long search can be cut. In the reported run this applied to 14 of 39 tool calls on the QA set and
+  1 of 26 on the tool tasks.
 * Dense and hybrid latency (~125 ms per query) is dominated by embedding the query on the CPU;
   the embedding model was kept off the 6 GB GPU to leave room for the 7B model.
 * The corpus is one snapshot of the Jazzy docs (2026-12-18); live pages change.
